@@ -200,7 +200,7 @@
 
   // Helper: subtle scene-specific Phase A "living image" overlays (0 extra media KB)
   function eventLivingFx(theme) {
-    if (theme === "mehndi") {
+    if (theme === "mehndi" || theme === "matkor" || theme === "haldi-mehndi") {
       return `<div class="event-living-fx" aria-hidden="true"><span class="fx-mehndi-glow"></span></div>`;
     }
     if (theme === "sangeet") {
@@ -607,7 +607,7 @@
   const copyHashtagBtn = document.getElementById("copyHashtagBtn");
   if (copyHashtagBtn) {
     copyHashtagBtn.addEventListener("click", async () => {
-      const tag = cfg.hashtag || "#RaghavWedsRiya";
+      const tag = cfg.hashtag || "#RamPujanWedsRakhi";
       try {
         await navigator.clipboard.writeText(tag);
         showToast(`Copied ${tag}!`);
@@ -681,6 +681,8 @@
   // 10b. EN | हिंदी Language Toggle
   // --------------------------------------------------------------------------
   const langToggle = document.getElementById("langToggle");
+  const groomName = (cfg.groom && cfg.groom.firstName) || "Ram Pujan";
+  const brideName = (cfg.bride && cfg.bride.firstName) || "Rakhi";
   const translations = {
     en: {
       btn: "हिंदी",
@@ -695,6 +697,7 @@
       cdMinutes: "MINUTES",
       cdSeconds: "SECONDS",
       gtkHeading: "Good to know",
+      unionEyebrow: "the auspicious union of",
       eventsEyebrow: "the auspicious events",
       eventsTitle: "Wedding Celebrations",
       eventsLead: "Save the dates and join us for every ceremony",
@@ -706,10 +709,10 @@
       hashtagCopy: "Tag every photo you take with us, so we see them all.",
       thanksEyebrow: "with love and gratitude",
       thanksTitle: "Thank you",
-      thanksCopy: "We can't wait to celebrate this day with you.",
+      thanksCopy: "Your gracious presence and blessings will make this celebration truly special.",
       andWord: "and",
       shareEyebrow: "SHARE THIS INVITATION",
-      diyaPrompt: "Tap to light a Diya & bless Raghav & Riya",
+      diyaPrompt: `Tap to light a Diya & bless ${groomName} & ${brideName}`,
     },
     hi: {
       btn: "EN",
@@ -724,6 +727,7 @@
       cdMinutes: "मिनट",
       cdSeconds: "सेकंड",
       gtkHeading: "महत्वपूर्ण जानकारी",
+      unionEyebrow: "शुभ मिलन",
       eventsEyebrow: "शुभ विवाह कार्यक्रम",
       eventsTitle: "विवाह समारोह",
       eventsLead: "सभी मांगलिक कार्यक्रमों में पधारकर वर-वधू को आशीर्वाद दें",
@@ -738,7 +742,7 @@
       thanksCopy: "इस पावन अवसर पर आपके स्वागत की प्रतीक्षा है।",
       andWord: "एवं",
       shareEyebrow: "यह निमंत्रण साझा करें",
-      diyaPrompt: "राघव एवं रिया को आशीर्वाद देने के लिए दीया जलाएं",
+      diyaPrompt: "राम पूजन एवं राखी को आशीर्वाद देने के लिए दीया जलाएं",
     },
   };
   let currentLang = "en";
@@ -818,7 +822,7 @@
       if (diyaLabelEl) {
         diyaLabelEl.textContent = hasLit
           ? "Diya lit with your blessings ✨"
-          : "Tap to light a Diya & bless Raghav & Riya";
+          : `Tap to light a Diya & bless ${groomName} & ${brideName}`;
       }
     }
     syncDiyaUi();
@@ -835,7 +839,7 @@
         if (window.weddingMusic && window.weddingMusic.playBell) {
           window.weddingMusic.playBell(0.32);
         }
-        showToast("Shubh Ashirwad! Diya lit for Raghav & Riya 🪔");
+        showToast(`Shubh Ashirwad! Diya lit for ${groomName} & ${brideName} 🪔`);
       } else {
         showToast("Your Diya is glowing brightly ✨");
       }

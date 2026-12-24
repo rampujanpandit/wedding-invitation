@@ -1380,6 +1380,14 @@ textarea {
   background: linear-gradient(180deg, #6e261f 0%, #4b151a 100%);
 }
 
+.event-card[data-theme="matkor"] .event-body {
+  background: linear-gradient(180deg, #7a2d1b 0%, #4d1914 100%);
+}
+
+.event-card[data-theme="haldi-mehndi"] .event-body {
+  background: linear-gradient(180deg, #3c5429 0%, #243618 100%);
+}
+
 .event-card[data-theme="sangeet"] .event-body {
   background: linear-gradient(180deg, #2b2747 0%, #4b1b2b 100%);
 }

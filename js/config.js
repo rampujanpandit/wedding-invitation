@@ -9,170 +9,146 @@
 window.WEDDING_CONFIG = {
   // Couple Details
   groom: {
-    firstName: "Raghav",
-    fullName: "Raghav Sharma",
-    parents: "Son of Shri Rajendra Sharma & Smt. Kavita Sharma",
+    firstName: "Ram Pujan",
+    fullName: "Ram Pujan Pandit",
+    parents: "Son of Shri Shyam Lal Pandit",
   },
   bride: {
-    firstName: "Riya",
-    fullName: "Riya Tiwari",
-    parents: "Daughter of Shri Prakash Tiwari & Smt. Meenakshi Tiwari",
+    firstName: "Rakhi",
+    fullName: "Rakhi Kumari",
+    parents: "Daughter of Shri Umesh Pandit & Smt. Madhu Devi",
   },
 
   // Hosts line above the formal invitation message
-  hostsHeading: "Shri. Rajendra Sharma & Smt. Kavita Sharma",
+  hostsHeading: "Shri Shyam Lal Pandit & Family",
 
   // Sacred Header & Shloka
   invocation: "|| श्री गणेशाय नमः ||",
   shloka: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
 
   // Main Wedding Date (ISO format for live countdown)
-  weddingDateISO: "2027-03-01T19:30:00+05:30",
+  weddingDateISO: "2027-03-01T19:00:00+05:30",
   weddingDateDisplay: "Monday, 1 March 2027",
-  weddingTimeDisplay: "7:30 pm onwards",
-  venueShort: "Jai Mahal Palace, Jaipur",
-  venueFullAddress: "Jacob Rd, Civil Lines, Jaipur, Rajasthan 302006",
-  venueMapUrl: "https://maps.google.com/?q=Jai+Mahal+Palace+Jaipur",
-  dressCodeShort: "Festive yellows & greens · Cocktail glam · Traditional formal",
+  weddingTimeDisplay: "7:00 pm onwards",
+  venueShort: "Araila, Darbhanga, Bihar",
+  venueFullAddress: "Village & Post Araila, Hanuman Nagar, Darbhanga, Bihar 847106",
+  venueMapUrl: "https://maps.google.com/?q=Araila+Hanuman+Nagar+Darbhanga+Bihar",
+  dressCodeShort: "Traditional yellow & kesariya · Festive yellows & greens · Traditional formal",
 
   // Blessing & Family Message
   invitationIntro:
-    "With the blessings of the Almighty, request the pleasure of your company at the wedding of their beloved children",
-  eldersHeading: "The elders of the Sharma and Tiwari families",
+    "With the blessings of the Almighty, request the pleasure of your company at the wedding of their beloved son",
+  eldersHeading: "The elders of both families — Madhubani & Darbhanga",
   elders: [
     {
-      names: "Late Shri. Ramesh Chandra Sharma & Smt. Savitri Devi Sharma",
-      relation: "Grandparents of Raghav",
+      names: "Late Shri Ram Lakhan Pandit",
+      relation: "Grandfather of Ram Pujan · Hirapatti, Madhubani",
     },
     {
-      names: "Shri. Jagdish Prasad Tiwari & Late Smt. Shanti Devi Tiwari",
-      relation: "Grandparents of Riya",
+      names: "Elders & Well-Wishers of Both Families",
+      relation: "Hirapatti (Madhubani) & Araila (Darbhanga)",
     },
   ],
 
-  // Our Story (revealed behind the carved temple doors)
+  // Union of Two Families (revealed behind the carved temple doors)
   storyParagraphs: [
-    "We met on a rainy evening in Mumbai, sharing an umbrella and a plate of street chaat. One monsoon became many, one city became several, and somewhere along the way a friendship quietly turned into forever.",
-    "Seven years later, Raghav proposed at the very same chaat stall, and now we can't wait to celebrate with the people we love most.",
+    "With the grace of the Almighty and the blessings of our elders, two families from Madhubani and Darbhanga came together in trust, tradition, and warmth to arrange this auspicious Mithila union.",
+    "As Ram Pujan and Rakhi begin their lifelong journey together, we seek your gracious presence, love, and heartfelt blessings to make this sacred occasion truly memorable.",
   ],
 
   // Wedding Ceremonies / Events
   events: [
     {
-      id: "mehndi",
-      theme: "mehndi",
+      id: "matkor",
+      theme: "matkor",
       date: "Saturday, 27 February 2027",
-      dateISO: "2027-02-27T16:00:00+05:30",
+      dateISO: "2027-02-27T09:00:00+05:30",
       durationHours: 4,
-      title: "Mehndi",
-      time: "4:00 pm – 8:00 pm",
-      venue: "The Marigold Courtyard, Jaipur",
-      address: "Civil Lines",
-      attire: "Festive yellows & greens",
-      dressColors: ["#e3b82b", "#7a9e43", "#f08c2e", "#e85d75"],
-      note: "An afternoon of henna, music, and marigolds.",
-      mapUrl: "https://maps.google.com/?q=Civil+Lines+Jaipur",
+      title: "Matkor",
+      time: "9:00 am onwards",
+      venue: "Hirapatti, Rajnagar",
+      address: "Madhubani, Bihar 847235",
+      attire: "Traditional yellow, kesariya & red",
+      dressColors: ["#f2b82b", "#d95b1e", "#9e1f24", "#3d6b42"],
+      note: "With Maithili mangal geet, prayers to Dharti Maa, and blessings of elders — the auspicious beginning of the wedding rituals.",
+      mapUrl: "https://maps.google.com/?q=Hirapatti+Rajnagar+Madhubani+Bihar",
       timings: [],
-      image: "assets/images/event-mehndi.webp",
-      video: "", // Optional Phase B: "assets/videos/event-mehndi.mp4"
+      image: "assets/images/event-matkor.webp",
+      video: "",
     },
     {
-      id: "sangeet",
-      theme: "sangeet",
+      id: "haldi-mehndi",
+      theme: "haldi-mehndi",
       date: "Sunday, 28 February 2027",
-      dateISO: "2027-02-28T19:00:00+05:30",
-      durationHours: 5,
-      title: "Sangeet",
-      time: "7:00 pm – late",
-      venue: "Rambagh Lawns, Jaipur",
-      address: "Bhawani Singh Rd",
-      attire: "Cocktail glam",
-      dressColors: ["#1d2b53", "#b82535", "#d4af37", "#5c2d5c"],
-      note: "A night of performances, dancing, and celebration.",
-      mapUrl: "https://maps.google.com/?q=Rambagh+Palace+Jaipur",
+      dateISO: "2027-02-28T11:00:00+05:30",
+      durationHours: 6,
+      title: "Haldi & Mehndi",
+      time: "11:00 am onwards",
+      venue: "Family Residence",
+      address: "Hirapatti, Madhubani · Araila, Darbhanga",
+      attire: "Festive yellows & greens",
+      dressColors: ["#e3b82b", "#7a9e43", "#f08c2e", "#e85d75"],
+      note: "A joyful day of haldi blessings, henna, dholak geet, and family warmth.",
+      mapUrl: "https://maps.google.com/?q=Hirapatti+Rajnagar+Madhubani+Bihar",
       timings: [],
-      image: "assets/images/event-sangeet.webp",
-      video: "", // Optional Phase B: "assets/videos/event-sangeet.mp4"
+      image: "assets/images/event-haldi-mehndi.webp",
+      video: "",
     },
     {
       id: "wedding",
       theme: "wedding",
       date: "Monday, 1 March 2027",
-      dateISO: "2027-03-01T19:30:00+05:30",
-      durationHours: 4,
-      title: "The Wedding",
-      time: "7:30 pm",
-      venue: "Jai Mahal Palace, Jaipur",
-      address: "Jacob Rd, Civil Lines",
+      dateISO: "2027-03-01T19:00:00+05:30",
+      durationHours: 5,
+      title: "Shubh Vivah",
+      time: "7:00 pm onwards",
+      venue: "Araila, Hanuman Nagar",
+      address: "Darbhanga, Bihar 847106",
       attire: "Traditional formal",
       dressColors: ["#8e1c24", "#e6c38d", "#f5e6d2", "#c99247"],
-      note: "The ceremony, followed by dinner under the stars.",
-      mapUrl: "https://maps.google.com/?q=Jai+Mahal+Palace+Jaipur",
+      note: "Sacred wedding rituals followed by dinner and blessings of elders.",
+      mapUrl: "https://maps.google.com/?q=Araila+Hanuman+Nagar+Darbhanga+Bihar",
       timings: [
-        { time: "7:30 pm", label: "Baraat" },
+        { time: "7:00 pm", label: "Baraat" },
         { time: "8:30 pm", label: "Varmala" },
-        { time: "9:30 pm", label: "Pheras" },
-        { time: "11:30 pm", label: "Vidaai" },
+        { time: "10:00 pm", label: "Pheras" },
+        { time: "Morning", label: "Vidaai" },
       ],
       image: "assets/images/event-wedding.webp",
-      video: "", // Optional Phase B: "assets/videos/event-wedding.mp4"
-    },
-    {
-      id: "reception",
-      theme: "reception",
-      date: "Tuesday, 2 March 2027",
-      dateISO: "2027-03-02T20:00:00+05:30",
-      durationHours: 4,
-      title: "Reception",
-      time: "8:00 pm",
-      venue: "Rambagh Palace, Jaipur",
-      address: "Bhawani Singh Rd",
-      attire: "Black tie",
-      dressColors: ["#1b1c26", "#e4c2b2", "#c9a24f", "#4a2232"],
-      note: "Cocktails, dinner, and one last celebration together.",
-      mapUrl: "https://maps.google.com/?q=Rambagh+Palace+Jaipur",
-      timings: [],
-      image: "assets/images/event-reception.webp",
-      video: "", // Optional Phase B: "assets/videos/event-reception.mp4"
+      video: "",
     },
   ],
 
   // Travel, Stay & Quick Host Contacts (for out-of-town guests)
   travelStay: {
     heading: "Travel & Stay",
-    lead: "Everything out-of-town guests need for a smooth, joyful trip.",
+    lead: "Everything out-of-town guests need for a smooth, joyful trip to Mithila.",
     items: [
       {
         icon: "🏨",
         title: "Accommodation",
-        detail: "Jai Mahal Palace & ITC Rajputana",
-        note: "Mention “Sharma–Tiwari Wedding” for group rates.",
+        detail: "Darbhanga & Madhubani",
+        note: "Please contact the family desk for guest stay and arrangements.",
       },
       {
         icon: "✈️",
         title: "Airport & Train",
-        detail: "Jaipur Int’l Airport (12 km) · Jaipur Jn (3 km)",
-        note: "Complimentary shuttle pickups available from 27 Feb.",
+        detail: "Darbhanga Airport · Darbhanga Jn · Madhubani / Rajnagar",
+        note: "Easy road connectivity between Hirapatti (Madhubani) and Araila (Darbhanga).",
       },
       {
         icon: "☀️",
         title: "Weather & Tips",
-        detail: "Pleasant days (26°C) · Cool nights (13°C)",
-        note: "Bring a light shawl or jacket for evening lawns.",
+        detail: "Pleasant days (27°C) · Cool nights (14°C)",
+        note: "Carry a light shawl for late-evening rituals.",
       },
     ],
     contacts: [
       {
-        name: "Sharma Family Desk",
-        role: "Groom’s Side",
-        phone: "+919876543210",
-        display: "+91 98765 43210",
-      },
-      {
-        name: "Tiwari Family Desk",
-        role: "Bride’s Side",
-        phone: "+919876543211",
-        display: "+91 98765 43211",
+        name: "Shri Shyam Lal Pandit",
+        role: "Groom’s Father · Hirapatti, Madhubani",
+        phone: "+919968054900",
+        display: "+91 99680 54900",
       },
     ],
   },
@@ -180,15 +156,15 @@ window.WEDDING_CONFIG = {
   // Photo Gallery (replace with your own photos inside assets/images/gallery/)
   gallery: [
     {
-      caption: "Engagement day",
+      caption: "The Sacred Jaimala",
       subtitle: "Exchanging garlands beneath the palace arch",
       palette: ["#7f2f2b", "#d9a25f", "#f9ead7"],
       motif: "lotus",
       image: "assets/images/gallery/engagement.webp",
     },
     {
-      caption: "Pre-wedding sunset",
-      subtitle: "Golden colonnades & timeless vows",
+      caption: "A new beginning",
+      subtitle: "Two families united in blessings and grace",
       palette: ["#5a1f28", "#c87b4a", "#f6d7b0"],
       motif: "arch",
       image: "assets/images/gallery/sunset.webp",
@@ -203,7 +179,7 @@ window.WEDDING_CONFIG = {
   ],
 
   // Wedding Hashtag
-  hashtag: "#RaghavWedsRiya",
+  hashtag: "#RamPujanWedsRakhi",
 
   // Optimized WebP Artwork Assets
   assets: {
