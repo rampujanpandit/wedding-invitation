@@ -990,6 +990,7 @@ textarea {
 }
 
 .countdown-box {
+  min-width: 0;
   background: linear-gradient(180deg, #fef5e9 0%, #f6e2c9 100%);
   border: 1px solid var(--border-gold);
   border-radius: 14px;
@@ -1000,8 +1001,9 @@ textarea {
 .cd-num {
   display: block;
   font-family: var(--font-serif);
-  font-size: 1.95rem;
+  font-size: clamp(1.5rem, 6vw, 1.95rem);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--terracotta);
   line-height: 1;
 }
@@ -1009,7 +1011,8 @@ textarea {
 .cd-label {
   display: block;
   font-size: 0.56rem;
-  letter-spacing: 0.16em;
+  letter-spacing: clamp(0.08em, 1vw, 0.16em);
+  white-space: nowrap;
   color: var(--ink-muted);
   margin-top: 6px;
 }
@@ -1357,7 +1360,6 @@ textarea {
 .event-art {
   position: relative;
   aspect-ratio: 3 / 4;
-  max-height: 520px;
   width: 100%;
   overflow: hidden;
   background: #f5d8b8;

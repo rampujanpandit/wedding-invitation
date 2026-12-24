@@ -90,11 +90,16 @@ body {
   }
 
   .countdown-box {
-    padding: 13px 4px 11px;
+    padding: 12px 3px 10px;
   }
 
   .cd-num {
-    font-size: 1.5rem;
+    font-size: 1.45rem;
+  }
+
+  .cd-label {
+    font-size: 0.5rem;
+    letter-spacing: 0.07em;
   }
 
   .share-grid {
@@ -410,8 +415,16 @@ body {
     height: 100%;
   }
 
+  /* Center odd trailing event card cleanly on 2-column tablet grid */
+  .event-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 420px;
+    width: 100%;
+    justify-self: center;
+  }
+
   .event-art {
-    max-height: 420px;
+    max-height: none;
   }
 
   .event-body {
@@ -443,6 +456,11 @@ body {
 
   .contacts-row {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contacts-row:has(> :only-child) {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
   }
 
   /* Footer share chips: 3x2 neatly on 640px-819px so WhatsApp never wraps */
@@ -657,11 +675,18 @@ body {
   }
 
   .events-container {
-    gap: 32px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .event-card:last-child:nth-child(odd) {
+    grid-column: auto;
+    max-width: none;
+    justify-self: stretch;
   }
 
   .event-art {
-    max-height: 480px;
+    max-height: none;
   }
 
   .gallery-track-wrap {

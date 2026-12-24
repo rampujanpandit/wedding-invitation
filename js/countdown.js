@@ -54,7 +54,10 @@
     setTickValue(hoursEl, pad(hours));
     setTickValue(minutesEl, pad(minutes));
     setTickValue(secondsEl, pad(seconds));
-    statusEl.textContent = "";
+    if (statusEl) {
+      const targetLabel = [cfg.weddingDateDisplay, cfg.weddingTimeDisplay].filter(Boolean).join(" · ");
+      statusEl.textContent = targetLabel ? `Until ${targetLabel}` : "";
+    }
   }
 
   updateCountdown();
