@@ -102,7 +102,7 @@ textarea {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: transparent;
+  background: radial-gradient(circle at 50% 50%, #6d262b 0%, #44161a 62%, #280b0e 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -112,34 +112,43 @@ textarea {
   -webkit-tap-highlight-color: transparent;
 }
 
+.cover-overlay.unrolling {
+  background: transparent;
+}
+
 .cover-overlay.is-hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-/* Split Velvet Maroon Curtains (pure GPU translate3d) */
+/* Split Velvet Maroon Curtains (hidden until unrolling so closed cover is 100% seam-free) */
 .cover-panel {
   position: absolute;
   left: 0;
   right: 0;
   height: 50.5%;
   z-index: 0;
+  opacity: 0;
   will-change: transform;
   transition: transform 0.78s cubic-bezier(0.76, 0, 0.24, 1) 0.16s;
+}
+
+.cover-overlay.unrolling .cover-panel {
+  opacity: 1;
 }
 
 .cover-panel-top {
   top: 0;
   background:
-    radial-gradient(circle at 50% 76%, #6d262b 0%, #44161a 62%, #280b0e 100%);
+    radial-gradient(circle at 50% 100%, #6d262b 0%, #44161a 68%, #280b0e 100%);
   border-bottom: 1px solid transparent;
 }
 
 .cover-panel-bottom {
   bottom: 0;
   background:
-    radial-gradient(circle at 50% 24%, #6d262b 0%, #44161a 62%, #280b0e 100%);
+    radial-gradient(circle at 50% 0%, #6d262b 0%, #44161a 68%, #280b0e 100%);
   border-top: 1px solid transparent;
 }
 
