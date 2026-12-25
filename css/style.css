@@ -849,6 +849,7 @@ textarea {
 
 .ganesh-emblem {
   position: relative;
+  isolation: isolate;
   width: 152px;
   height: 152px;
   margin: 8px auto 14px;
@@ -877,7 +878,7 @@ textarea {
   width: 122px;
   height: 122px;
   transform: translate(-50%, -50%);
-  color: #c88d42;
+  color: #b87928;
   pointer-events: none;
   z-index: 0;
   will-change: transform;

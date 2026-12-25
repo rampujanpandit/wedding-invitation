@@ -187,7 +187,7 @@ window.WEDDING_CONFIG = {
   assets: {
     heroImage: "assets/images/hero-palace.webp",
     heroVideo: "", // Optional Phase B: "assets/videos/hero-loop.mp4"
-    ganeshImage: "assets/images/ganesh.webp",
+    ganeshImage: "assets/images/ganesh.webp?v=3",
     peacockImage: "assets/images/peacock-garden.webp",
     footerImage: "assets/images/elephants-footer.webp",
     youtubeVideoId: "", // Pure background audio mode (no video box)
