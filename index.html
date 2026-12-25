@@ -7,10 +7,10 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="assets/images/favicon.png" />
   <link rel="apple-touch-icon" href="assets/images/favicon.png" />
-  <title>Ram Pujan &amp; Rakhi — Royal Wedding Invitation</title>
+  <title>Ram Pujan &amp; Rakhi — Wedding Invitation</title>
   <meta name="description" content="With the blessings of our families, you are cordially invited to celebrate the wedding of Ram Pujan & Rakhi on Monday, 1 March 2027." />
   <meta property="og:title" content="Ram Pujan &amp; Rakhi — Wedding Invitation" />
-  <meta property="og:description" content="Tap to unroll the royal wedding invitation · Monday, 1 March 2027 · Araila, Darbhanga, Bihar" />
+  <meta property="og:description" content="Wedding Invitation · Monday, 1 March 2027 · Araila, Darbhanga, Bihar" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rampujanpandit.github.io/wedding-invitation/" />
   <meta property="og:image" content="https://rampujanpandit.github.io/wedding-invitation/assets/images/og-preview.jpg" />
@@ -24,9 +24,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=8" />
-  <link rel="stylesheet" href="css/animations.css?v=8" />
-  <link rel="stylesheet" href="css/responsive.css?v=8" />
+  <link rel="stylesheet" href="css/style.css?v=17" />
+  <link rel="stylesheet" href="css/animations.css?v=17" />
+  <link rel="stylesheet" href="css/responsive.css?v=17" />
 </head>
 <body class="locked">
 
@@ -97,7 +97,7 @@
       </div>
 
       <p class="cover-date" data-bind="weddingDateDisplay">Monday, 1 March 2027</p>
-      <p class="cover-cta">TAP ANYWHERE TO UNROLL</p>
+      <p class="cover-cta" data-i18n="coverCta">TAP ANYWHERE TO UNROLL</p>
     </div>
   </div>
 
@@ -140,14 +140,12 @@
       <button id="navClose" class="nav-close" type="button" aria-label="Close menu">&times;</button>
     </div>
     <nav class="nav-links">
-      <a href="#hero"><span>01</span> Welcome</a>
-      <a href="#blessings"><span>02</span> Blessings &amp; Families</a>
-      <a href="#countdown"><span>03</span> Countdown</a>
-      <a href="#story"><span>04</span> Two Families</a>
-      <a href="#events"><span>05</span> Wedding Celebrations</a>
-      <a href="#travel"><span>06</span> Travel &amp; Stay</a>
-      <a href="#gallery"><span>07</span> Our Gallery</a>
-      <a href="#hashtag"><span>08</span> Share &amp; Hashtag</a>
+      <a href="#hero"><span>01</span> <em data-i18n="navWelcome">Welcome</em></a>
+      <a href="#blessings"><span>02</span> <em data-i18n="navBlessings">Family &amp; Blessings</em></a>
+      <a href="#countdown"><span>03</span> <em data-i18n="navCountdown">Save the Date</em></a>
+      <a href="#story"><span>04</span> <em data-i18n="navStory">Invitation Note</em></a>
+      <a href="#events"><span>05</span> <em data-i18n="navEvents">Wedding Events</em></a>
+      <a href="#travel"><span>06</span> <em data-i18n="navTravel">Travel &amp; Contact</em></a>
     </nav>
     <div class="nav-drawer-footer">
       <p data-bind="weddingDateDisplay">Monday, 1 March 2027</p>
@@ -476,7 +474,7 @@
       </div>
 
       <a href="#blessings" class="hero-scroll-cue" aria-label="Scroll down to read the invitation">
-        <span>SCROLL DOWN</span>
+        <span data-i18n="scrollCue">SCROLL DOWN</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
@@ -527,7 +525,7 @@
         <div class="formal-couple">
           <h2 class="formal-name" data-bind="groom.firstName">Ram Pujan</h2>
           <p class="formal-parentage" data-bind="groom.parents">Son of Shri Shyam Lal Pandit</p>
-          <p class="formal-weds">weds</p>
+          <p class="formal-weds" data-i18n="weds">weds</p>
           <h2 class="formal-name" data-bind="bride.firstName">Rakhi</h2>
           <p class="formal-parentage" data-bind="bride.parents">Daughter of Shri Umesh Pandit &amp; Smt. Madhu Devi</p>
         </div>
@@ -646,38 +644,16 @@
       <!-- Elders & Grandparents -->
       <div class="elders-block reveal-up">
         <span class="mini-star" aria-hidden="true">✦</span>
-        <p class="eyebrow">WITH THE BLESSINGS OF</p>
+        <p class="eyebrow" data-i18n="eldersEyebrow">WITH THE BLESSINGS OF</p>
         <h3 class="elders-heading" data-bind="eldersHeading">The elders of both families — Madhubani &amp; Darbhanga</h3>
         <div id="eldersList" class="elders-list"></div>
-
-        <!-- Interactive "Light a Diya" Blessing -->
-        <div class="diya-blessing-box">
-          <button id="lightDiyaBtn" class="diya-btn" type="button" aria-pressed="false">
-            <span class="diya-halo" aria-hidden="true"></span>
-            <svg viewBox="0 0 80 70" class="diya-svg" aria-hidden="true">
-              <!-- Flame (hidden until lit) -->
-              <g class="diya-flame">
-                <path d="M40 8 C46 18 47 26 40 31 C33 26 34 18 40 8 Z" fill="#ffb838"/>
-                <path d="M40 15 C43 21 43 26 40 29 C37 26 37 21 40 15 Z" fill="#fff5b8"/>
-              </g>
-              <!-- Wick -->
-              <path d="M40 30 L40 35" stroke="#5d2d14" stroke-width="2.2" stroke-linecap="round"/>
-              <!-- Brass Diya Bowl -->
-              <path d="M16 36 Q40 44 64 36 Q58 55 40 57 Q22 55 16 36 Z" fill="#c98532" stroke="#7d4714" stroke-width="1.6"/>
-              <ellipse cx="40" cy="36" rx="24" ry="5" fill="#e6ac56" stroke="#7d4714" stroke-width="1.3"/>
-              <path d="M30 57 L50 57 L46 62 L34 62 Z" fill="#9a6020"/>
-            </svg>
-            <span id="diyaLabel" class="diya-label" data-i18n="diyaPrompt">Tap to light a Diya &amp; bless Ram Pujan &amp; Rakhi</span>
-          </button>
-          <p id="diyaCountText" class="diya-count">🪔 <span id="diyaCount">108</span> auspicious blessings lit</p>
-        </div>
       </div>
     </section>
 
     <!-- 03. LIVE COUNTDOWN & GOOD TO KNOW -->
     <section id="countdown" class="countdown-section">
       <div class="reveal-up">
-        <p class="script-eyebrow" data-i18n="countdownEyebrow">until we meet</p>
+        <p class="script-eyebrow" data-i18n="countdownEyebrow">save the date</p>
         <h2 class="section-title" data-i18n="countdownTitle">Counting the days</h2>
         <p class="section-subtitle" data-i18n="countdownSub">to The Wedding</p>
 
@@ -715,10 +691,10 @@
                 <line x1="3" y1="10" x2="21" y2="10"/>
               </svg>
             </div>
-            <h4>When</h4>
+            <h4 data-i18n="gtkWhen">When</h4>
             <p data-bind="weddingDateDisplay">Monday, 1 March 2027</p>
             <p class="gtk-muted" data-bind="weddingTimeDisplay">7:00 pm onwards</p>
-            <button type="button" id="addToCalendarBtn" class="text-action-btn">+ Add to Calendar</button>
+            <button type="button" id="addToCalendarBtn" class="text-action-btn" data-i18n="addCalendarBtn">+ Add to Calendar</button>
           </article>
 
           <article class="gtk-card">
@@ -728,20 +704,22 @@
                 <circle cx="12" cy="10" r="3"/>
               </svg>
             </div>
-            <h4>Where</h4>
+            <h4 data-i18n="gtkWhere">Where</h4>
             <p data-bind="venueShort">Araila, Darbhanga, Bihar</p>
             <p class="gtk-muted" data-bind="venueFullAddress">Village &amp; Post Araila, Hanuman Nagar, Darbhanga, Bihar 847106</p>
-            <a id="mainVenueMap" href="#" target="_blank" rel="noopener noreferrer" class="text-action-btn">VIEW LOCATION →</a>
+            <a id="mainVenueMap" href="#" target="_blank" rel="noopener noreferrer" class="text-action-btn" data-i18n="viewLocationBtn">VIEW LOCATION →</a>
           </article>
 
           <article class="gtk-card">
             <div class="gtk-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.5 5.7 21l2.3-7.2-6-4.4h7.6z"/>
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" y1="22" x2="4" y2="15"/>
               </svg>
             </div>
-            <h4>Dress code</h4>
-            <p data-bind="dressCodeShort">Traditional yellow &amp; kesariya · Festive yellows &amp; greens · Traditional formal</p>
+            <h4 data-i18n="gtkBaraat">Baraat</h4>
+            <p data-bind="baraatDeparture">Hirapatti, Rajnagar, Madhubani</p>
+            <p class="gtk-muted" data-bind="baraatTimeNote">Evening departure to Araila, Darbhanga</p>
           </article>
         </div>
       </div>
@@ -758,7 +736,7 @@
         <div class="story-inner-card">
           <div class="story-inner-glow" aria-hidden="true"></div>
           <div class="story-scallop">
-            <p class="script-eyebrow" data-i18n="unionEyebrow">the auspicious union of</p>
+            <p class="script-eyebrow" data-i18n="unionEyebrow">wedding invitation</p>
             <h2 class="story-title"><span data-bind="groom.firstName">Ram Pujan</span> &amp; <span data-bind="bride.firstName">Rakhi</span></h2>
             <div id="storyParagraphs" class="story-paragraphs"></div>
             <p class="story-hint" id="doorHint">Tap doors to open or close</p>
@@ -783,7 +761,7 @@
           </div>
           <div class="door-center-plaque">
             <p><span data-bind="groom.firstName">Ram Pujan</span> &amp; <span data-bind="bride.firstName">Rakhi</span></p>
-            <span>TAP TO OPEN</span>
+            <span data-i18n="doorOpenBtn">TAP TO OPEN</span>
           </div>
         </div>
       </div>
@@ -803,81 +781,24 @@
       <div id="eventsContainer" class="events-container"></div>
     </section>
 
-    <!-- 05b. TRAVEL, STAY & QUICK HOST CONTACTS -->
+    <!-- 05b. TRAVEL & CONTACT -->
     <section id="travel" class="travel-section">
       <div class="section-header reveal-up">
-        <p class="script-eyebrow" data-i18n="travelEyebrow">guest logistics</p>
-        <h2 class="section-title" data-bind="travelStay.heading" data-i18n="travelTitle">Travel &amp; Stay</h2>
-        <p class="section-lead" data-bind="travelStay.lead">Everything out-of-town guests need for a smooth, joyful trip.</p>
+        <p class="script-eyebrow" data-i18n="travelEyebrow">helpful information</p>
+        <h2 class="section-title" data-bind="travelStay.heading" data-i18n="travelTitle">Travel &amp; Contact</h2>
+        <p class="section-lead" data-bind="travelStay.lead">Exact map locations, Baraat route, and contact details.</p>
       </div>
-      <div id="travelGrid" class="travel-grid reveal-up"></div>
+      <div id="travelGrid" class="travel-grid map-cards-grid reveal-up"></div>
+      <div id="routeBar" class="route-bar reveal-up"></div>
       <div id="contactsRow" class="contacts-row reveal-up"></div>
     </section>
 
-    <!-- 06. PHOTO GALLERY -->
-    <section id="gallery" class="gallery-section">
-      <div class="section-header reveal-up">
-        <svg class="mandala-flourish" viewBox="0 0 120 34" fill="none" aria-hidden="true">
-          <path class="draw-stroke" d="M8 17 Q32 4 50 17 Q32 30 8 17 Z M112 17 Q88 4 70 17 Q88 30 112 17 Z M60 5 C65 12 65 22 60 29 C55 22 55 12 60 5 Z" stroke="#c99247" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>
-        <div class="gallery-mini-polaroids" aria-hidden="true">
-          <span class="mini-pol mp-1"></span>
-          <span class="mini-pol mp-2"></span>
-          <span class="mini-pol mp-3"></span>
-        </div>
-        <p class="script-eyebrow" data-i18n="galleryEyebrow">moments we keep</p>
-        <h2 class="section-title" data-i18n="galleryTitle">Our Gallery</h2>
-      </div>
-
-      <div class="gallery-carousel reveal-up">
-        <div class="gallery-track-wrap">
-          <div id="galleryTrack" class="gallery-track"></div>
-        </div>
-        <div class="gallery-meta">
-          <p id="galleryCaption" class="gallery-caption">The Sacred Jaimala</p>
-          <p id="gallerySubcaption" class="gallery-subcaption">Exchanging garlands beneath the palace arch</p>
-          <div class="gallery-controls">
-            <button id="galleryPrev" class="gal-arrow" type="button" aria-label="Previous photo">‹</button>
-            <span id="galleryCounter" class="gal-counter">1 / 3</span>
-            <button id="galleryNext" class="gal-arrow" type="button" aria-label="Next photo">›</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Lightbox Modal -->
-    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo preview">
-      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close photo">&times;</button>
-      <div id="lightboxContent" class="lightbox-content"></div>
-      <p id="lightboxCaption" class="lightbox-caption"></p>
-    </div>
-
-    <!-- 07. WEDDING HASHTAG -->
-    <section id="hashtag" class="hashtag-section">
-      <div class="hashtag-card reveal-up">
-        <div class="wax-medallion" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none">
-            <path d="M32 14c-4.4 0-7.5 3-7.5 7 0 2.5 1.4 4.7 3.6 5.8-3.6 1.2-6.5 4.7-6.5 9.2 0 5.4 4.1 9.5 9.6 9.8.6 4.4 4.2 7.8 8.8 7.8 3.2 0 5.8-1.7 6.3-4.2" stroke="#996123" stroke-width="2" stroke-linecap="round"/>
-            <path d="M32 14c4.4 0 7.5 3 7.5 7 0 2.5-1.4 4.7-3.6 5.8 3.6 1.2 6.5 4.7 6.5 9.2 0 4.2-2.5 7.7-6.2 9.2" stroke="#996123" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="32" cy="9" r="1.8" fill="#996123"/>
-          </svg>
-        </div>
-        <p class="eyebrow" data-i18n="hashtagEyebrow">OUR WEDDING HASHTAG</p>
-        <p class="hashtag-display" data-bind="hashtag">#RamPujanWedsRakhi</p>
-        <p class="hashtag-copy" data-i18n="hashtagCopy">Tag every photo you take with us, so we see them all.</p>
-        <button id="copyHashtagBtn" type="button" class="btn-outline-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          COPY HASHTAG
-        </button>
-      </div>
-    </section>
-
-    <!-- 09. THANK YOU, SHARE & ROYAL ELEPHANTS FOOTER -->
+    <!-- 06. THANK YOU, SHARE & FOOTER -->
     <footer id="thanks" class="thanks-footer">
       <div class="thanks-content reveal-up">
         <p class="script-eyebrow" data-i18n="thanksEyebrow">with love and gratitude</p>
         <h2 class="thanks-title" data-i18n="thanksTitle">Thank you</h2>
-        <p class="thanks-copy" data-i18n="thanksCopy">Your gracious presence and blessings will make this celebration truly special.</p>
+        <p class="thanks-copy" data-i18n="thanksCopy">We look forward to welcoming you and your family.</p>
 
         <div class="footer-names">
           <span data-bind="groom.firstName">Ram Pujan</span>
@@ -1009,7 +930,7 @@
         </svg>
       </div>
       <div class="footer-credit">
-        <p>With blessings &amp; warm regards · Shri Shyam Lal Pandit &amp; Family (Hirapatti, Madhubani)</p>
+        <p data-i18n="footerCredit">With blessings &amp; warm regards · Shri Shyam Lal Pandit &amp; Family (Hirapatti, Madhubani)</p>
       </div>
     </footer>
 
@@ -1027,10 +948,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/config.js?v=8"></script>
-  <script src="js/music.js?v=8"></script>
-  <script src="js/countdown.js?v=8"></script>
-  <script src="js/gallery.js?v=8"></script>
-  <script src="js/main.js?v=8"></script>
+  <script src="js/config.js?v=16"></script>
+  <script src="js/music.js?v=16"></script>
+  <script src="js/countdown.js?v=16"></script>
+  <script src="js/gallery.js?v=16"></script>
+  <script src="js/main.js?v=17"></script>
 </body>
 </html>

@@ -661,6 +661,16 @@ body.hero-entered .hero-art-layer img {
 .ornate-blessings-card.is-visible .invitation-copy { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.42s; }
 .ornate-blessings-card.is-visible .formal-couple { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.52s; }
 
+/* Subtle rotating antique-gold prabhamandal chakra behind Ganesh Ji */
+@keyframes chakraSpinCentered {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.ganesh-chakra {
+  animation: chakraSpinCentered 32s linear infinite;
+}
+
 /* 3. 3D Stacked Polaroid Deck Gallery */
 .gallery-track-wrap {
   overflow: visible !important;
@@ -829,6 +839,10 @@ body.hero-entered .hero-art-layer img {
 
   .mandala-flourish .draw-stroke {
     stroke-dashoffset: 0;
+  }
+
+  .ganesh-chakra {
+    animation: none !important;
   }
 
   .diya-btn.is-lit .diya-flame {

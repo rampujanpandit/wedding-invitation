@@ -32,8 +32,10 @@ window.WEDDING_CONFIG = {
   weddingTimeDisplay: "7:00 pm onwards",
   venueShort: "Araila, Darbhanga, Bihar",
   venueFullAddress: "Village & Post Araila, Hanuman Nagar, Darbhanga, Bihar 847106",
-  venueMapUrl: "https://maps.google.com/?q=Araila+Hanuman+Nagar+Darbhanga+Bihar",
-  dressCodeShort: "Traditional yellow & kesariya · Festive yellows & greens · Traditional formal",
+  venueMapUrl: "https://www.google.com/maps/search/?api=1&query=26.100919424887653,85.75347642863629",
+  dressCodeShort: "Hirapatti, Rajnagar, Madhubani",
+  baraatDeparture: "Hirapatti, Rajnagar, Madhubani",
+  baraatTimeNote: "Evening departure to Araila, Darbhanga",
 
   // Blessing & Family Message
   invitationIntro:
@@ -50,10 +52,9 @@ window.WEDDING_CONFIG = {
     },
   ],
 
-  // Union of Two Families (revealed behind the carved temple doors)
+  // Invitation Note (revealed behind the carved temple doors)
   storyParagraphs: [
-    "With the grace of the Almighty and the blessings of our elders, two families from Madhubani and Darbhanga came together in trust, tradition, and warmth to arrange this auspicious Mithila union.",
-    "As Ram Pujan and Rakhi begin their lifelong journey together, we seek your gracious presence, love, and heartfelt blessings to make this sacred occasion truly memorable.",
+    "With the blessings of our elders and the grace of the Almighty, we warmly invite you and your family to join us for the wedding of Ram Pujan and Rakhi.",
   ],
 
   // Wedding Ceremonies / Events
@@ -68,10 +69,8 @@ window.WEDDING_CONFIG = {
       time: "9:00 am onwards",
       venue: "Hirapatti, Rajnagar",
       address: "Madhubani, Bihar 847235",
-      attire: "Traditional yellow, kesariya & red",
-      dressColors: ["#f2b82b", "#d95b1e", "#9e1f24", "#3d6b42"],
-      note: "With Maithili mangal geet, prayers to Dharti Maa, and blessings of elders — the auspicious beginning of the wedding rituals.",
-      mapUrl: "https://maps.google.com/?q=Hirapatti+Rajnagar+Madhubani+Bihar",
+      note: "Traditional Matkor ceremony at our residence.",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=26.427298084620123,86.17270455098901",
       timings: [],
       image: "assets/images/event-matkor.webp",
       video: "",
@@ -86,10 +85,8 @@ window.WEDDING_CONFIG = {
       time: "11:00 am onwards",
       venue: "Hirapatti, Rajnagar",
       address: "Madhubani, Bihar 847235",
-      attire: "Festive yellows & greens",
-      dressColors: ["#e3b82b", "#7a9e43", "#f08c2e", "#e85d75"],
-      note: "A joyful day of haldi blessings, henna, dholak geet, and family warmth.",
-      mapUrl: "https://maps.google.com/?q=Hirapatti+Rajnagar+Madhubani+Bihar",
+      note: "Haldi & Mehndi rituals with family.",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=26.427298084620123,86.17270455098901",
       timings: [],
       image: "assets/images/event-haldi-mehndi.webp",
       video: "",
@@ -104,10 +101,8 @@ window.WEDDING_CONFIG = {
       time: "7:00 pm onwards",
       venue: "Araila, Hanuman Nagar",
       address: "Darbhanga, Bihar 847106",
-      attire: "Traditional formal",
-      dressColors: ["#8e1c24", "#e6c38d", "#f5e6d2", "#c99247"],
-      note: "Baraat departs from Hirapatti, Madhubani to Araila, Darbhanga — followed by sacred rituals, dinner, and blessings of elders.",
-      mapUrl: "https://maps.google.com/?q=Araila+Hanuman+Nagar+Darbhanga+Bihar",
+      note: "Baraat departs from Hirapatti (Madhubani) to Araila (Darbhanga).",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=26.100919424887653,85.75347642863629",
       timings: [
         { time: "7:00 pm", label: "Baraat Prasthan (Hirapatti)" },
         { time: "8:30 pm", label: "Varmala (Araila)" },
@@ -119,30 +114,37 @@ window.WEDDING_CONFIG = {
     },
   ],
 
-  // Travel, Stay & Quick Host Contacts (for out-of-town guests)
+  // Travel & Contact (exact GPS locations + direct Baraat directions)
   travelStay: {
-    heading: "Travel & Stay",
-    lead: "Everything out-of-town guests need for a smooth, joyful trip to Mithila.",
-    items: [
+    heading: "Travel & Contact",
+    lead: "Exact map locations, Baraat route, and contact details.",
+    locations: [
       {
-        icon: "🏨",
-        title: "Accommodation",
-        detail: "Darbhanga & Madhubani",
-        note: "Please contact the family desk for guest stay and arrangements.",
+        id: "groom-home",
+        badge: "Groom’s Home",
+        title: "Hirapatti, Rajnagar",
+        subtitle: "Madhubani, Bihar 847235",
+        eventsNote: "Matkor · Haldi & Mehndi · Baraat Departure",
+        pinLabel: "Hirapatti",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=26.427298084620123,86.17270455098901",
+        coords: "26.4273° N, 86.1727° E",
       },
       {
-        icon: "✈️",
-        title: "Airport & Train",
-        detail: "Darbhanga Airport · Darbhanga Jn · Madhubani / Rajnagar",
-        note: "Easy road connectivity between Hirapatti (Madhubani) and Araila (Darbhanga).",
-      },
-      {
-        icon: "☀️",
-        title: "Weather & Tips",
-        detail: "Pleasant days (27°C) · Cool nights (14°C)",
-        note: "Carry a light shawl for late-evening rituals.",
+        id: "bride-home",
+        badge: "Wedding Venue",
+        title: "Araila, Darbhanga",
+        subtitle: "Hanuman Nagar, Bihar 847106",
+        eventsNote: "Shubh Vivah · 1 March 2027",
+        pinLabel: "Araila",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=26.100919424887653,85.75347642863629",
+        coords: "26.1009° N, 85.7535° E",
       },
     ],
+    routeUrl:
+      "https://www.google.com/maps/dir/?api=1&origin=26.427298084620123,86.17270455098901&destination=26.100919424887653,85.75347642863629&travelmode=driving",
+    routeLabel: "View Baraat Route (Hirapatti → Araila)",
+    transitNote: "✈️ Darbhanga Airport · 🚆 Darbhanga Jn · Madhubani / Rajnagar",
+    items: [],
     contacts: [
       {
         name: "Shri Shyam Lal Pandit",

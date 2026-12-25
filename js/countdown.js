@@ -40,7 +40,10 @@
       setTickValue(hoursEl, "00");
       setTickValue(minutesEl, "00");
       setTickValue(secondsEl, "00");
-      statusEl.textContent = "Today we celebrate forever! ✨";
+      statusEl.textContent =
+        window.WEDDING_LANG === "hi"
+          ? "आज हम इस शुभ अवसर का उत्सव मना रहे हैं! ✨"
+          : "Today we celebrate forever! ✨";
       return;
     }
 
@@ -55,10 +58,16 @@
     setTickValue(minutesEl, pad(minutes));
     setTickValue(secondsEl, pad(seconds));
     if (statusEl) {
-      const targetLabel = [cfg.weddingDateDisplay, cfg.weddingTimeDisplay].filter(Boolean).join(" · ");
-      statusEl.textContent = targetLabel ? `Until ${targetLabel}` : "";
+      if (window.WEDDING_LANG === "hi" && window.WEDDING_HI) {
+        statusEl.textContent = `${window.WEDDING_HI.weddingDateDisplay} तक`;
+      } else {
+        const targetLabel = [cfg.weddingDateDisplay, cfg.weddingTimeDisplay].filter(Boolean).join(" · ");
+        statusEl.textContent = targetLabel ? `Until ${targetLabel}` : "";
+      }
     }
   }
+
+  window.addEventListener("wedding:langchange", updateCountdown);
 
   updateCountdown();
   setInterval(updateCountdown, 1000);

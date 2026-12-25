@@ -39,7 +39,7 @@
   });
 
   if (cfg.groom && cfg.bride) {
-    document.title = `${cfg.groom.firstName} & ${cfg.bride.firstName} — Royal Wedding Invitation`;
+    document.title = `${cfg.groom.firstName} & ${cfg.bride.firstName} — Wedding Invitation`;
   }
 
   // Personalized Guest Greeting via URL query (?to=Sharma+Family or ?guest=...)
@@ -82,6 +82,33 @@
   if (cfg.assets) {
     applyImageSlot("heroImageSlot", cfg.assets.heroImage, "Wedding Palace", cfg.assets.heroVideo);
     applyImageSlot("ganeshSlot", cfg.assets.ganeshImage, "Lord Ganesha");
+    const ganeshSlot = document.getElementById("ganeshSlot");
+    if (ganeshSlot && cfg.assets.ganeshImage) {
+      const rays = Array.from({ length: 16 }, (_, i) => {
+        const a = (i * 22.5 * Math.PI) / 180;
+        const x1 = (60 + Math.cos(a) * 39).toFixed(1);
+        const y1 = (60 + Math.sin(a) * 39).toFixed(1);
+        const x2 = (60 + Math.cos(a) * 52).toFixed(1);
+        const y2 = (60 + Math.sin(a) * 52).toFixed(1);
+        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
+      }).join("");
+      const dots = Array.from({ length: 16 }, (_, i) => {
+        const a = ((i * 22.5 + 11.25) * Math.PI) / 180;
+        const cx = (60 + Math.cos(a) * 46).toFixed(1);
+        const cy = (60 + Math.sin(a) * 46).toFixed(1);
+        return `<circle cx="${cx}" cy="${cy}" r="1.4" />`;
+      }).join("");
+      ganeshSlot.insertAdjacentHTML(
+        "afterbegin",
+        `<span class="ganesh-chakra-glow" aria-hidden="true"></span>
+         <svg viewBox="0 0 120 120" class="ganesh-chakra" aria-hidden="true">
+           <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2.5 4.5" opacity="0.72" />
+           <circle cx="60" cy="60" r="39" fill="none" stroke="currentColor" stroke-width="0.85" opacity="0.55" />
+           <g stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.58">${rays}</g>
+           <g fill="currentColor" opacity="0.65">${dots}</g>
+         </svg>`
+      );
+    }
     applyImageSlot("peacockSlot", cfg.assets.peacockImage, "Royal Peacock Garden");
     applyImageSlot("footerArtSlot", cfg.assets.footerImage, "Royal Elephants");
     const footerSlot = document.getElementById("footerArtSlot");
@@ -256,19 +283,6 @@
                   <small>${ev.address || ""}</small>
                 </div>
               </div>
-              <div class="event-meta-row">
-                <span class="event-meta-label">Attire</span>
-                <div class="event-meta-val">
-                  <strong>${ev.attire}</strong>
-                  ${
-                    Array.isArray(ev.dressColors) && ev.dressColors.length
-                      ? `<div class="dress-swatches" aria-label="Suggested dress code colors">
-                          ${ev.dressColors.map((c) => `<span class="dress-swatch" style="background:${c};" title="${c}"></span>`).join("")}
-                        </div>`
-                      : ""
-                  }
-                </div>
-              </div>
             </div>
             ${
               Array.isArray(ev.timings) && ev.timings.length
@@ -303,11 +317,59 @@
     });
   }
 
-  // Render Travel, Stay & Quick Host Contacts
+  // Render Travel, GPS Mini-Map Cards, Baraat Route & Quick Host Contacts
   const travelGrid = document.getElementById("travelGrid");
+  const routeBar = document.getElementById("routeBar");
   const contactsRow = document.getElementById("contactsRow");
+
+  function miniMapGraphicSvg(loc, idx) {
+    const isBride = idx === 1;
+    const roadPath = isBride
+      ? "M-6,96 C22,82 36,64 56,56 C78,48 92,32 126,18"
+      : "M-6,22 C24,38 42,58 64,62 C88,66 102,82 126,98";
+    const roadAlt = isBride
+      ? "M20,-6 C34,26 42,46 54,126"
+      : "M96,-6 C82,28 74,48 56,126";
+    const riverPath = isBride
+      ? "M-8,46 C22,36 42,68 74,60 C98,54 114,42 128,48"
+      : "M-8,82 C20,74 44,92 78,76 C100,66 114,72 128,64";
+    return `<svg viewBox="0 0 120 120" class="mini-map-svg" aria-hidden="true">
+      <rect width="120" height="120" fill="#f3e1c7"/>
+      <path d="M0,30 H120 M0,60 H120 M0,90 H120 M30,0 V120 M60,0 V120 M90,0 V120" stroke="#e4cda9" stroke-width="0.7" opacity="0.65"/>
+      <path d="${riverPath}" fill="none" stroke="#c8d6d2" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+      <path d="${roadAlt}" fill="none" stroke="#fff8ec" stroke-width="4" stroke-linecap="round"/>
+      <path d="${roadAlt}" fill="none" stroke="#d9b682" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="${roadPath}" fill="none" stroke="#fff9ee" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="${roadPath}" fill="none" stroke="#c99247" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <circle cx="60" cy="58" r="18" fill="rgba(168,68,42,0.12)"/>
+      <circle cx="60" cy="58" r="10" fill="rgba(168,68,42,0.2)"/>
+      <path d="M60,34 C51.5,34 45,40.4 45,48.6 C45,59.5 60,72 60,72 C60,72 75,59.5 75,48.6 C75,40.4 68.5,34 60,34 Z" fill="#8b2626" stroke="#fff6ea" stroke-width="2"/>
+      <circle cx="60" cy="48.5" r="5" fill="#f5c976"/>
+      <rect x="22" y="84" width="76" height="20" rx="10" fill="rgba(255,248,236,0.94)" stroke="#d9b682" stroke-width="0.9"/>
+      <text x="60" y="97.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#641d2d" font-family="Montserrat, sans-serif">${loc.pinLabel || ""}</text>
+    </svg>`;
+  }
+
   if (cfg.travelStay) {
-    if (travelGrid && Array.isArray(cfg.travelStay.items)) {
+    if (travelGrid && Array.isArray(cfg.travelStay.locations) && cfg.travelStay.locations.length) {
+      travelGrid.innerHTML = cfg.travelStay.locations
+        .map(
+          (loc, idx) => `
+          <a href="${loc.mapUrl}" target="_blank" rel="noopener noreferrer" class="map-loc-card" data-loc-idx="${idx}">
+            <div class="mini-map-thumb">
+              ${miniMapGraphicSvg(loc, idx)}
+            </div>
+            <div class="map-loc-body">
+              <span class="map-loc-badge">${loc.badge}</span>
+              <h3>${loc.title}</h3>
+              <p class="map-loc-sub">${loc.subtitle}</p>
+              <small class="map-loc-events">${loc.eventsNote}</small>
+              <span class="map-loc-cta">📍 Open Map →</span>
+            </div>
+          </a>`
+        )
+        .join("");
+    } else if (travelGrid && Array.isArray(cfg.travelStay.items)) {
       travelGrid.innerHTML = cfg.travelStay.items
         .map(
           (item) => `
@@ -319,6 +381,14 @@
           </article>`
         )
         .join("");
+    }
+    if (routeBar && cfg.travelStay.routeUrl) {
+      routeBar.innerHTML = `
+        <a id="baraatRouteBtn" href="${cfg.travelStay.routeUrl}" target="_blank" rel="noopener noreferrer" class="route-pill-btn">
+          🗺️ ${cfg.travelStay.routeLabel || "View Baraat Route"} →
+        </a>
+        ${cfg.travelStay.transitNote ? `<p id="transitNote" class="transit-note">${cfg.travelStay.transitNote}</p>` : ""}
+      `;
     }
     if (contactsRow && Array.isArray(cfg.travelStay.contacts)) {
       contactsRow.innerHTML = cfg.travelStay.contacts
@@ -678,18 +748,110 @@
   });
 
   // --------------------------------------------------------------------------
-  // 10b. EN | हिंदी Language Toggle
+  // 10b. EN | हिंदी Full-Card Language Toggle + WhatsApp RSVP Builder
   // --------------------------------------------------------------------------
   const langToggle = document.getElementById("langToggle");
   const groomName = (cfg.groom && cfg.groom.firstName) || "Ram Pujan";
   const brideName = (cfg.bride && cfg.bride.firstName) || "Rakhi";
+
+  const hiData = {
+    groomFirst: "राम पूजन",
+    brideFirst: "राखी",
+    groomParents: "श्री श्याम लाल पंडित जी के सुपुत्र",
+    brideParents: "श्री उमेश पंडित एवं श्रीमती मधु देवी की सुपुत्री",
+    hostsHeading: "श्री श्याम लाल पंडित एवं समस्त परिवार",
+    invitationIntro: "ईश्वर की असीम कृपा एवं बुजुर्गों के आशीर्वाद से, आप सपरिवार अपने सुपुत्र के शुभ विवाह समारोह में सादर आमंत्रित हैं",
+    weddingDateDisplay: "सोमवार, 1 मार्च 2027",
+    weddingTimeDisplay: "सायं 7:00 बजे से",
+    venueShort: "अरैला, दरभंगा, बिहार",
+    venueFullAddress: "ग्राम एवं पोस्ट अरैला, हनुमान नगर, दरभंगा, बिहार 847106",
+    baraatDeparture: "हीरापट्टी, राजनगर, मधुबनी",
+    baraatTimeNote: "सायं अरैला, दरभंगा हेतु प्रस्थान",
+    eldersHeading: "दोनों परिवारों के बुजुर्ग — मधुबनी एवं दरभंगा",
+    elders: [
+      { names: "स्व. श्री राम लखन पंडित", relation: "राम पूजन के दादाजी · हीरापट्टी, मधुबनी" },
+      { names: "दोनों परिवारों के बुजुर्ग एवं शुभचिंतक", relation: "हीरापट्टी (मधुबनी) एवं अरैला (दरभंगा)" },
+    ],
+    storyParagraphs: [
+      "ईश्वर की कृपा एवं बड़े-बुजुर्गों के आशीर्वाद से, आप सपरिवार राम पूजन एवं राखी के शुभ विवाह समारोह में पधारकर नवदंपति को अपना स्नेह एवं आशीर्वाद प्रदान करें।",
+    ],
+    events: [
+      {
+        date: "शनिवार, 27 फरवरी 2027",
+        title: "मटकोर",
+        time: "प्रातः 9:00 बजे से",
+        venue: "हीरापट्टी, राजनगर",
+        address: "मधुबनी, बिहार 847235",
+        note: "निवास स्थान पर पारंपरिक मटकोर पूजन।",
+        timings: [],
+      },
+      {
+        date: "रविवार, 28 फरवरी 2027",
+        title: "हल्दी एवं मेहंदी",
+        time: "प्रातः 11:00 बजे से",
+        venue: "हीरापट्टी, राजनगर",
+        address: "मधुबनी, बिहार 847235",
+        note: "निवास स्थान पर हल्दी एवं मेहंदी की रस्म।",
+        timings: [],
+      },
+      {
+        date: "सोमवार, 1 मार्च 2027",
+        title: "शुभ विवाह",
+        time: "सायं 7:00 बजे से",
+        venue: "अरैला, हनुमान नगर",
+        address: "दरभंगा, बिहार 847106",
+        note: "हीरापट्टी (मधुबनी) से अरैला (दरभंगा) बारात प्रस्थान।",
+        timings: [
+          { time: "सायं 7:00", label: "बारात प्रस्थान (हीरापट्टी)" },
+          { time: "रात्रि 8:30", label: "वरमाला (अरैला)" },
+          { time: "रात्रि 10:00", label: "शुभ फेरे" },
+          { time: "प्रातः", label: "विदाई" },
+        ],
+      },
+    ],
+    travelHeading: "यात्रा एवं संपर्क",
+    travelLead: "सही स्थान, बारात मार्ग एवं संपर्क जानकारी।",
+    locations: [
+      {
+        badge: "वर का निवास",
+        title: "हीरापट्टी, राजनगर",
+        subtitle: "मधुबनी, बिहार 847235",
+        eventsNote: "मटकोर · हल्दी-मेहंदी · बारात प्रस्थान",
+        pinLabel: "हीरापट्टी",
+      },
+      {
+        badge: "विवाह स्थल",
+        title: "अरैला, दरभंगा",
+        subtitle: "हनुमान नगर, बिहार 847106",
+        eventsNote: "शुभ विवाह · 1 मार्च 2027",
+        pinLabel: "अरैला",
+      },
+    ],
+    routeLabel: "बारात मार्ग देखें (हीरापट्टी → अरैला)",
+    transitNote: "✈️ दरभंगा एयरपोर्ट · 🚆 दरभंगा जं. · मधुबनी / राजनगर",
+    contactNames: ["श्री श्याम लाल पंडित"],
+    contactRoles: ["वर के पिता · हीरापट्टी, मधुबनी"],
+  };
+
+  window.WEDDING_HI = hiData;
+  window.WEDDING_LANG = "en";
+
   const translations = {
     en: {
       btn: "हिंदी",
       coverLabel: "WEDDING INVITATION",
+      coverCta: "TAP ANYWHERE TO UNROLL",
+      scrollCue: "SCROLL DOWN",
+      navWelcome: "Welcome",
+      navBlessings: "Family & Blessings",
+      navCountdown: "Save the Date",
+      navStory: "Invitation Note",
+      navEvents: "Wedding Events",
+      navTravel: "Travel & Contact",
       weds: "weds",
+      eldersEyebrow: "WITH THE BLESSINGS OF",
       viewInviteBtn: "VIEW INVITATION ↓",
-      countdownEyebrow: "until we meet",
+      countdownEyebrow: "save the date",
       countdownTitle: "Counting the days",
       countdownSub: "to The Wedding",
       cdDays: "DAYS",
@@ -697,29 +859,40 @@
       cdMinutes: "MINUTES",
       cdSeconds: "SECONDS",
       gtkHeading: "Good to know",
-      unionEyebrow: "the auspicious union of",
-      eventsEyebrow: "the auspicious events",
-      eventsTitle: "Wedding Celebrations",
-      eventsLead: "Save the dates and join us for every ceremony",
-      travelEyebrow: "guest logistics",
-      travelTitle: "Travel & Stay",
-      galleryEyebrow: "moments we keep",
-      galleryTitle: "Our Gallery",
-      hashtagEyebrow: "OUR WEDDING HASHTAG",
-      hashtagCopy: "Tag every photo you take with us, so we see them all.",
-      thanksEyebrow: "with love and gratitude",
+      gtkWhen: "When",
+      gtkWhere: "Where",
+      gtkBaraat: "Baraat",
+      addCalendarBtn: "+ Add to Calendar",
+      viewLocationBtn: "VIEW LOCATION →",
+      unionEyebrow: "wedding invitation",
+      doorOpenBtn: "TAP TO OPEN",
+      eventsEyebrow: "wedding schedule",
+      eventsTitle: "Wedding Events",
+      eventsLead: "Please join us for the ceremonies below",
+      travelEyebrow: "helpful information",
+      travelTitle: "Travel & Contact",
+      thanksEyebrow: "with warm regards",
       thanksTitle: "Thank you",
-      thanksCopy: "Your gracious presence and blessings will make this celebration truly special.",
+      thanksCopy: "We look forward to welcoming you and your family.",
       andWord: "and",
       shareEyebrow: "SHARE THIS INVITATION",
-      diyaPrompt: `Tap to light a Diya & bless ${groomName} & ${brideName}`,
+      footerCredit: "With blessings & warm regards · Shri Shyam Lal Pandit & Family (Hirapatti, Madhubani)",
     },
     hi: {
       btn: "EN",
       coverLabel: "विवाह निमंत्रण",
+      coverCta: "निमंत्रण खोलने के लिए टैप करें",
+      scrollCue: "नीचे स्क्रॉल करें",
+      navWelcome: "स्वागत",
+      navBlessings: "परिवार एवं आशीर्वाद",
+      navCountdown: "शुभ तिथि",
+      navStory: "निमंत्रण संदेश",
+      navEvents: "विवाह कार्यक्रम",
+      navTravel: "यात्रा एवं संपर्क",
       weds: "संग",
+      eldersEyebrow: "सपरिवार आशीर्वाद सहित",
       viewInviteBtn: "निमंत्रण देखें ↓",
-      countdownEyebrow: "शुभ घड़ी की प्रतीक्षा",
+      countdownEyebrow: "शुभ तिथि",
       countdownTitle: "शेष समय",
       countdownSub: "शुभ विवाह तक",
       cdDays: "दिन",
@@ -727,36 +900,199 @@
       cdMinutes: "मिनट",
       cdSeconds: "सेकंड",
       gtkHeading: "महत्वपूर्ण जानकारी",
-      unionEyebrow: "शुभ मिलन",
-      eventsEyebrow: "शुभ विवाह कार्यक्रम",
-      eventsTitle: "विवाह समारोह",
-      eventsLead: "सभी मांगलिक कार्यक्रमों में पधारकर वर-वधू को आशीर्वाद दें",
-      travelEyebrow: "मेहमान सुविधा",
-      travelTitle: "आवास एवं यात्रा",
-      galleryEyebrow: "हमारी सुनहरी यादें",
-      galleryTitle: "फोटो गैलरी",
-      hashtagEyebrow: "हमारा विवाह हैशटैग",
-      hashtagCopy: "अपनी हर तस्वीर के साथ हमें टैग करें।",
+      gtkWhen: "कब",
+      gtkWhere: "स्थान",
+      gtkBaraat: "बारात",
+      addCalendarBtn: "+ कैलेंडर में जोड़ें",
+      viewLocationBtn: "स्थान देखें →",
+      unionEyebrow: "शुभ विवाह निमंत्रण",
+      doorOpenBtn: "खोलने के लिए टैप करें",
+      eventsEyebrow: "मांगलिक कार्यक्रम",
+      eventsTitle: "विवाह कार्यक्रम",
+      eventsLead: "सभी कार्यक्रमों में सादर आमंत्रित हैं",
+      travelEyebrow: "उपयोगी जानकारी",
+      travelTitle: "यात्रा एवं संपर्क",
       thanksEyebrow: "सप्रेम एवं सादर",
       thanksTitle: "धन्यवाद",
-      thanksCopy: "इस पावन अवसर पर आपके स्वागत की प्रतीक्षा है।",
+      thanksCopy: "आपकी गरिमामयी उपस्थिति एवं आशीर्वाद की प्रतीक्षा में।",
       andWord: "एवं",
       shareEyebrow: "यह निमंत्रण साझा करें",
-      diyaPrompt: "राम पूजन एवं राखी को आशीर्वाद देने के लिए दीया जलाएं",
+      footerCredit: "सप्रेम एवं सादर · श्री श्याम लाल पंडित एवं परिवार (हीरापट्टी, मधुबनी)",
     },
   };
+
   let currentLang = "en";
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    window.WEDDING_LANG = lang;
+    const dict = translations[lang];
+    const isHi = lang === "hi";
+    if (langToggle) langToggle.textContent = dict.btn;
+    document.documentElement.lang = lang;
+
+    // 1. Static [data-i18n] keys
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+
+    // 2. [data-bind] dynamic values
+    const bindOverrides = isHi
+      ? {
+          "groom.firstName": hiData.groomFirst,
+          "bride.firstName": hiData.brideFirst,
+          "groom.parents": hiData.groomParents,
+          "bride.parents": hiData.brideParents,
+          hostsHeading: hiData.hostsHeading,
+          invitationIntro: hiData.invitationIntro,
+          weddingDateDisplay: hiData.weddingDateDisplay,
+          weddingTimeDisplay: hiData.weddingTimeDisplay,
+          venueShort: hiData.venueShort,
+          venueFullAddress: hiData.venueFullAddress,
+          baraatDeparture: hiData.baraatDeparture,
+          baraatTimeNote: hiData.baraatTimeNote,
+          eldersHeading: hiData.eldersHeading,
+          "travelStay.heading": hiData.travelHeading,
+          "travelStay.lead": hiData.travelLead,
+        }
+      : {};
+    document.querySelectorAll("[data-bind]").forEach((el) => {
+      const key = el.getAttribute("data-bind");
+      if (bindOverrides[key]) {
+        el.textContent = bindOverrides[key];
+      } else {
+        const val = getByPath(cfg, key);
+        if (typeof val === "string" && val.length) {
+          if (val.includes("\n")) {
+            el.innerHTML = val.split("\n").map((line) => line.replace(/</g, "&lt;")).join("<br/>");
+          } else {
+            el.textContent = val;
+          }
+        }
+      }
+    });
+
+    // 3. Personalized guest greeting
+    if (rawGuest) {
+      const label = isHi
+        ? `आदरणीय ${rawGuest}, आप सपरिवार सादर आमंत्रित हैं`
+        : `Dear ${rawGuest}, you are cordially invited`;
+      const cg = document.getElementById("guestGreetingCover");
+      const hg = document.getElementById("guestGreetingHero");
+      if (cg) cg.textContent = label;
+      if (hg) hg.textContent = label;
+    }
+
+    // 4. Elders list
+    if (eldersList && Array.isArray(cfg.elders)) {
+      const list = isHi ? hiData.elders : cfg.elders;
+      eldersList.innerHTML = list
+        .map((elder) => `<div class="elder-item"><strong>${elder.names}</strong><span>${elder.relation}</span></div>`)
+        .join("");
+    }
+
+    // 5. Invitation note paragraphs
+    if (storyContainer && Array.isArray(cfg.storyParagraphs)) {
+      const paras = isHi ? hiData.storyParagraphs : cfg.storyParagraphs;
+      storyContainer.innerHTML = paras.map((p) => `<p>${p}</p>`).join("");
+    }
+
+    // 6. Event card localized text
+    if (eventsContainer && Array.isArray(cfg.events)) {
+      const cards = eventsContainer.querySelectorAll(".event-card");
+      cards.forEach((card, i) => {
+        const baseEv = cfg.events[i];
+        const ev = isHi && hiData.events[i] ? hiData.events[i] : baseEv;
+        if (!ev) return;
+        const dateEl = card.querySelector(".event-date");
+        const titleEl = card.querySelector(".event-title");
+        const labels = card.querySelectorAll(".event-meta-label");
+        const vals = card.querySelectorAll(".event-meta-val");
+        if (dateEl) dateEl.textContent = ev.date;
+        if (titleEl) titleEl.textContent = ev.title;
+        if (labels[0]) labels[0].textContent = isHi ? "समय" : "Time";
+        if (labels[1]) labels[1].textContent = isHi ? "स्थान" : "Venue";
+        if (vals[0]) vals[0].innerHTML = `<strong>${ev.time}</strong>`;
+        if (vals[1]) vals[1].innerHTML = `<strong>${ev.venue}</strong><small>${ev.address || ""}</small>`;
+        const timingsWrap = card.querySelector(".event-timings");
+        if (timingsWrap && Array.isArray(ev.timings) && ev.timings.length) {
+          timingsWrap.innerHTML = ev.timings
+            .map((t) => `<div class="event-timing-row"><span>${t.time}</span><span>${t.label}</span></div>`)
+            .join("");
+        }
+        const noteEl = card.querySelector(".event-note");
+        const mapBtn = card.querySelector(".event-map-btn");
+        const calBtn = card.querySelector(".event-cal-btn");
+        if (noteEl) noteEl.textContent = ev.note;
+        if (mapBtn) mapBtn.textContent = isHi ? "स्थान देखें →" : "VIEW LOCATION →";
+        if (calBtn) calBtn.textContent = isHi ? "+ कैलेंडर" : "+ CALENDAR";
+      });
+    }
+
+    // 7. Travel GPS mini-map cards, route bar & contacts
+    if (travelGrid && cfg.travelStay && Array.isArray(cfg.travelStay.locations)) {
+      travelGrid.querySelectorAll(".map-loc-card").forEach((card, i) => {
+        const base = cfg.travelStay.locations[i];
+        const loc = isHi && hiData.locations[i] ? hiData.locations[i] : base;
+        if (!loc) return;
+        const badge = card.querySelector(".map-loc-badge");
+        const h3 = card.querySelector("h3");
+        const sub = card.querySelector(".map-loc-sub");
+        const ev = card.querySelector(".map-loc-events");
+        const cta = card.querySelector(".map-loc-cta");
+        const pinTxt = card.querySelector(".mini-map-svg text");
+        if (badge) badge.textContent = loc.badge;
+        if (h3) h3.textContent = loc.title;
+        if (sub) sub.textContent = loc.subtitle;
+        if (ev) ev.textContent = loc.eventsNote;
+        if (cta) cta.textContent = isHi ? "📍 मैप खोलें →" : "📍 Open Map →";
+        if (pinTxt) pinTxt.textContent = loc.pinLabel || "";
+      });
+    }
+    const routeBtn = document.getElementById("baraatRouteBtn");
+    const transitEl = document.getElementById("transitNote");
+    if (routeBtn && cfg.travelStay) {
+      const label = isHi ? hiData.routeLabel : cfg.travelStay.routeLabel;
+      routeBtn.textContent = `🗺️ ${label} →`;
+    }
+    if (transitEl && cfg.travelStay) {
+      transitEl.textContent = isHi ? hiData.transitNote : cfg.travelStay.transitNote;
+    }
+    if (contactsRow && cfg.travelStay && Array.isArray(cfg.travelStay.contacts)) {
+      contactsRow.querySelectorAll(".contact-card").forEach((card, i) => {
+        const c = cfg.travelStay.contacts[i];
+        if (!c) return;
+        const nameEl = card.querySelector("strong");
+        const small = card.querySelector("small");
+        const callBtn = card.querySelector('a[href^="tel:"]');
+        const waBtn = card.querySelector(".contact-wa");
+        const name = isHi && hiData.contactNames && hiData.contactNames[i] ? hiData.contactNames[i] : c.name;
+        const role = isHi && hiData.contactRoles[i] ? hiData.contactRoles[i] : c.role;
+        if (nameEl) nameEl.textContent = name;
+        if (small) small.textContent = `${role} · ${c.display}`;
+        if (callBtn) callBtn.textContent = isHi ? "📞 कॉल" : "📞 Call";
+        if (waBtn) waBtn.textContent = isHi ? "💬 व्हाट्सएप" : "💬 WhatsApp";
+      });
+    }
+
+    // 8. Share chips
+    const shareLabels = isHi
+      ? { copy: "🔗 लिंक कॉपी", whatsapp: "💬 व्हाट्सएप", email: "✉️ ईमेल", sms: "💌 संदेश", native: "↗ शेयर", qr: "▣ QR कोड" }
+      : { copy: "🔗 Copy link", whatsapp: "💬 WhatsApp", email: "✉️ Email", sms: "💌 SMS", native: "↗ Share", qr: "▣ QR Code" };
+    document.querySelectorAll("[data-share]").forEach((btn) => {
+      const k = btn.getAttribute("data-share");
+      if (shareLabels[k]) btn.textContent = shareLabels[k];
+    });
+
+    window.dispatchEvent(new CustomEvent("wedding:langchange", { detail: { lang } }));
+  }
+
   if (langToggle) {
     langToggle.addEventListener("click", () => {
-      currentLang = currentLang === "en" ? "hi" : "en";
-      const dict = translations[currentLang];
-      langToggle.textContent = dict.btn;
-      document.documentElement.lang = currentLang;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
-      showToast(currentLang === "hi" ? "हिंदी में बदला गया" : "Switched to English");
+      const next = currentLang === "en" ? "hi" : "en";
+      applyLanguage(next);
+      showToast(next === "hi" ? "हिंदी में बदला गया" : "Switched to English");
     });
   }
 
@@ -818,11 +1154,18 @@
     function syncDiyaUi() {
       diyaBtn.classList.toggle("is-lit", hasLit);
       diyaBtn.setAttribute("aria-pressed", String(hasLit));
-      diyaCountEl.textContent = String(baseCount);
+      const liveCountEl = document.getElementById("diyaCount");
+      if (liveCountEl) liveCountEl.textContent = String(baseCount);
       if (diyaLabelEl) {
-        diyaLabelEl.textContent = hasLit
-          ? "Diya lit with your blessings ✨"
-          : `Tap to light a Diya & bless ${groomName} & ${brideName}`;
+        if (window.WEDDING_LANG === "hi") {
+          diyaLabelEl.textContent = hasLit
+            ? "आपके आशीर्वाद का दीया प्रज्ज्वलित हो गया ✨"
+            : "राम पूजन एवं राखी को आशीर्वाद देने के लिए दीया जलाएं";
+        } else {
+          diyaLabelEl.textContent = hasLit
+            ? "Diya lit with your blessings ✨"
+            : `Tap to light a Diya & bless ${groomName} & ${brideName}`;
+        }
       }
     }
     syncDiyaUi();

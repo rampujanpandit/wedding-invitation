@@ -444,13 +444,14 @@ body {
     max-width: 380px;
   }
 
-  /* Travel & Stay 3-col on tablets/desktops */
+  /* Travel & Contact balanced 2-col on tablets/desktops */
   .travel-section {
     padding: 64px 36px;
   }
 
   .travel-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 780px;
     gap: 16px;
   }
 

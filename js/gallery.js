@@ -77,15 +77,19 @@
     });
 
     const active = items[index];
-    captionEl.textContent = active.caption || "";
-    subcaptionEl.textContent = active.subtitle || "";
+    const hiGallery = window.WEDDING_LANG === "hi" && window.WEDDING_HI && window.WEDDING_HI.gallery;
+    const localized = hiGallery && hiGallery[index] ? hiGallery[index] : active;
+    captionEl.textContent = localized.caption || "";
+    subcaptionEl.textContent = localized.subtitle || "";
     counterEl.textContent = `${index + 1} / ${len}`;
   }
 
   function openLightbox(i) {
     const item = items[i];
+    const hiGallery = window.WEDDING_LANG === "hi" && window.WEDDING_HI && window.WEDDING_HI.gallery;
+    const localized = hiGallery && hiGallery[i] ? hiGallery[i] : item;
     lightboxContent.innerHTML = buildSlideMarkup(item);
-    lightboxCaption.textContent = item.caption || "";
+    lightboxCaption.textContent = localized.caption || "";
     lightbox.classList.add("is-open");
     lightbox.setAttribute("aria-hidden", "false");
   }
@@ -142,5 +146,6 @@
     if (e.key === "Escape") closeLightbox();
   });
 
+  window.addEventListener("wedding:langchange", updateCarousel);
   updateCarousel();
 })();
