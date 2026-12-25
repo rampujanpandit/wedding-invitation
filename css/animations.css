@@ -436,7 +436,39 @@ body.hero-entered .hero-art-layer img {
   will-change: transform, opacity;
 }
 
-/* 3. Scene-Specific Event Living Overlays */
+/* 3. Scene-Specific Event Living Overlays & 0-KB Silky Ken Burns Motion */
+@keyframes eventLivingA {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.06) translate3d(0.8%, -1%, 0); }
+}
+
+@keyframes eventLivingB {
+  0%, 100% { transform: scale(1.02) translate3d(-0.6%, 0, 0); }
+  50% { transform: scale(1.07) translate3d(0.6%, -0.8%, 0); }
+}
+
+@keyframes eventLivingC {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.055) translate3d(-0.6%, -1%, 0); }
+}
+
+.event-art img {
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.event-card[data-theme="matkor"] .event-art img {
+  animation: eventLivingA 13s ease-in-out infinite;
+}
+
+.event-card[data-theme="haldi-mehndi"] .event-art img {
+  animation: eventLivingB 15s ease-in-out infinite;
+}
+
+.event-card[data-theme="wedding"] .event-art img {
+  animation: eventLivingC 14s ease-in-out infinite;
+}
+
 .event-living-fx {
   position: absolute;
   inset: 0;
@@ -841,7 +873,8 @@ body.hero-entered .hero-art-layer img {
     stroke-dashoffset: 0;
   }
 
-  .ganesh-chakra {
+  .ganesh-chakra,
+  .event-card .event-art img {
     animation: none !important;
   }
 
