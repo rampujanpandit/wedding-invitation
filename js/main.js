@@ -126,33 +126,39 @@
           <span class="peacock-perch-shadow peacock-shadow-left"></span>
           <span class="peacock-perch-shadow peacock-shadow-right"></span>
           <div class="peacock-actor peacock-actor-left">
-            <svg class="peacock-flap-wings" viewBox="0 0 120 80" fill="none">
-              <defs>
-                <linearGradient id="pwWingBack" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#22557d" stop-opacity="0.72"/>
-                  <stop offset="60%" stop-color="#2f7e6e" stop-opacity="0.68"/>
-                  <stop offset="100%" stop-color="#d4be96" stop-opacity="0.45"/>
-                </linearGradient>
-                <linearGradient id="pwWingFront" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#1e4b73" stop-opacity="0.88"/>
-                  <stop offset="48%" stop-color="#2f856e" stop-opacity="0.82"/>
-                  <stop offset="82%" stop-color="#cfb484" stop-opacity="0.75"/>
-                  <stop offset="100%" stop-color="#f2dec0" stop-opacity="0.5"/>
-                </linearGradient>
-              </defs>
-              <path class="pw-wing-b" d="M74 48 Q56 16 20 12 L27 20 L16 21 L26 28 L18 32 Q36 44 74 48 Z" fill="url(#pwWingBack)"/>
-              <path class="pw-wing-f" d="M72 50 Q50 20 12 22 L22 29 L11 32 L24 38 L16 42 Q40 50 72 50 Z" fill="url(#pwWingFront)"/>
-              <path d="M68 48 Q46 30 22 30 M66 49 Q44 37 24 38" stroke="#e9d2aa" stroke-width="0.8" opacity="0.65"/>
-            </svg>
-            <img src="assets/images/peacock-cutout.png" alt="" />
+            <div class="peacock-flight-y">
+              <svg class="peacock-flap-wings" viewBox="0 0 120 80" fill="none">
+                <defs>
+                  <linearGradient id="pwWingBack" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#22557d" stop-opacity="0.72"/>
+                    <stop offset="60%" stop-color="#2f7e6e" stop-opacity="0.68"/>
+                    <stop offset="100%" stop-color="#d4be96" stop-opacity="0.45"/>
+                  </linearGradient>
+                  <linearGradient id="pwWingFront" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1e4b73" stop-opacity="0.88"/>
+                    <stop offset="48%" stop-color="#2f856e" stop-opacity="0.82"/>
+                    <stop offset="82%" stop-color="#cfb484" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#f2dec0" stop-opacity="0.5"/>
+                  </linearGradient>
+                </defs>
+                <path class="pw-wing-b" d="M74 48 Q56 16 20 12 L27 20 L16 21 L26 28 L18 32 Q36 44 74 48 Z" fill="url(#pwWingBack)"/>
+                <path class="pw-wing-f" d="M72 50 Q50 20 12 22 L22 29 L11 32 L24 38 L16 42 Q40 50 72 50 Z" fill="url(#pwWingFront)"/>
+                <path d="M68 48 Q46 30 22 30 M66 49 Q44 37 24 38" stroke="#e9d2aa" stroke-width="0.8" opacity="0.65"/>
+              </svg>
+              <img class="peacock-sprite-flying" src="assets/images/peacock-flying.webp" alt="" />
+              <img class="peacock-sprite-perched" src="assets/images/peacock-cutout.png" alt="" />
+            </div>
           </div>
           <div class="peacock-actor peacock-actor-right">
-            <svg class="peacock-flap-wings" viewBox="0 0 120 80" fill="none">
-              <path class="pw-wing-b" d="M74 48 Q56 16 20 12 L27 20 L16 21 L26 28 L18 32 Q36 44 74 48 Z" fill="url(#pwWingBack)"/>
-              <path class="pw-wing-f" d="M72 50 Q50 20 12 22 L22 29 L11 32 L24 38 L16 42 Q40 50 72 50 Z" fill="url(#pwWingFront)"/>
-              <path d="M68 48 Q46 30 22 30 M66 49 Q44 37 24 38" stroke="#e9d2aa" stroke-width="0.8" opacity="0.65"/>
-            </svg>
-            <img src="assets/images/peacock-cutout.png" alt="" />
+            <div class="peacock-flight-y">
+              <svg class="peacock-flap-wings" viewBox="0 0 120 80" fill="none">
+                <path class="pw-wing-b" d="M74 48 Q56 16 20 12 L27 20 L16 21 L26 28 L18 32 Q36 44 74 48 Z" fill="url(#pwWingBack)"/>
+                <path class="pw-wing-f" d="M72 50 Q50 20 12 22 L22 29 L11 32 L24 38 L16 42 Q40 50 72 50 Z" fill="url(#pwWingFront)"/>
+                <path d="M68 48 Q46 30 22 30 M66 49 Q44 37 24 38" stroke="#e9d2aa" stroke-width="0.8" opacity="0.65"/>
+              </svg>
+              <img class="peacock-sprite-flying" src="assets/images/peacock-flying.webp" alt="" />
+              <img class="peacock-sprite-perched" src="assets/images/peacock-cutout.png" alt="" />
+            </div>
           </div>
           <span class="peacock-sparkle" style="--x:28%;--y:62%;--d:3.2s;--delay:0s;"></span>
           <span class="peacock-sparkle" style="--x:33%;--y:72%;--d:3.8s;--delay:1.1s;"></span>
@@ -215,6 +221,66 @@
           </div>
         </div>`
       );
+
+      // Idea 1 + 2: Scroll-replay, tap-to-fly, and alternate gentle flutter every ~12s
+      const leftActor = peacockSlot.querySelector(".peacock-actor-left");
+      const rightActor = peacockSlot.querySelector(".peacock-actor-right");
+      let peacockInView = false;
+      let flutterToggle = false;
+      let flutterTimer = null;
+      let flutterEndTimer = null;
+
+      function triggerPeacockFlyIn() {
+        clearTimeout(flutterTimer);
+        clearTimeout(flutterEndTimer);
+        peacockSlot.classList.remove("is-flying-in");
+        if (leftActor) leftActor.classList.remove("is-fluttering");
+        if (rightActor) rightActor.classList.remove("is-fluttering");
+        void peacockSlot.offsetWidth;
+        peacockSlot.classList.add("is-flying-in");
+        scheduleNextFlutter(9500);
+      }
+
+      function scheduleNextFlutter(delayMs = 7500) {
+        clearTimeout(flutterTimer);
+        flutterTimer = setTimeout(() => {
+          if (peacockInView && !document.hidden) {
+            const actor = flutterToggle ? rightActor : leftActor;
+            flutterToggle = !flutterToggle;
+            if (actor) {
+              actor.classList.remove("is-fluttering");
+              void actor.offsetWidth;
+              actor.classList.add("is-fluttering");
+              clearTimeout(flutterEndTimer);
+              flutterEndTimer = setTimeout(() => actor.classList.remove("is-fluttering"), 3400);
+            }
+          }
+          scheduleNextFlutter(7500);
+        }, delayMs);
+      }
+
+      if ("IntersectionObserver" in window) {
+        const pkObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !peacockInView) {
+                peacockInView = true;
+                triggerPeacockFlyIn();
+              } else if (!entry.isIntersecting && peacockInView) {
+                peacockInView = false;
+                peacockSlot.classList.remove("is-flying-in");
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+        pkObs.observe(peacockSlot);
+      } else {
+        peacockInView = true;
+        triggerPeacockFlyIn();
+      }
+
+      peacockSlot.addEventListener("click", triggerPeacockFlyIn);
     }
     applyImageSlot("footerArtSlot", cfg.assets.footerImage, "Royal Elephants");
     const footerSlot = document.getElementById("footerArtSlot");

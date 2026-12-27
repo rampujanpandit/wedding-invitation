@@ -995,6 +995,7 @@ textarea {
   margin: 12px -18px 0;
   line-height: 0;
   position: relative;
+  cursor: pointer;
 }
 
 .peacock-divider > img,
@@ -2655,17 +2656,75 @@ textarea {
   width: 100%;
   height: auto;
   display: block;
+  backface-visibility: hidden;
+}
+
+.peacock-sprite-perched {
   position: relative;
+  z-index: 3;
+  opacity: 0;
+}
+
+.peacock-sprite-flying {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   z-index: 2;
+  opacity: 1;
+  pointer-events: none;
+}
+
+#peacockSlot.is-flying-in .peacock-actor-left .peacock-sprite-flying {
+  animation: peacockFlyingFade 3.1s linear forwards;
+}
+
+#peacockSlot.is-flying-in .peacock-actor-left .peacock-sprite-perched {
+  animation: peacockPerchedFade 3.1s ease-out forwards;
+}
+
+#peacockSlot.is-flying-in .peacock-actor-right .peacock-sprite-flying {
+  animation: peacockFlyingFade 3.1s linear 0.12s forwards;
+}
+
+#peacockSlot.is-flying-in .peacock-actor-right .peacock-sprite-perched {
+  animation: peacockPerchedFade 3.1s ease-out 0.12s forwards;
+}
+
+.peacock-actor.is-fluttering .peacock-sprite-flying {
+  animation: peacockFlutterFlyFade 3.2s linear forwards !important;
+}
+
+.peacock-actor.is-fluttering .peacock-sprite-perched {
+  animation: peacockFlutterPerchFade 3.2s ease-out forwards !important;
+}
+
+@keyframes peacockFlutterFlyFade {
+  0%, 10% { opacity: 1; }
+  82%, 100% { opacity: 0; }
+}
+
+@keyframes peacockFlutterPerchFade {
+  0%, 66% { opacity: 0; }
+  84%, 100% { opacity: 1; }
+}
+
+@keyframes peacockFlyingFade {
+  0%, 88% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+
+@keyframes peacockPerchedFade {
+  0%, 72% { opacity: 0; }
+  88%, 100% { opacity: 1; }
 }
 
 .peacock-flap-wings {
   position: absolute;
-  width: 68%;
+  width: 62%;
   height: auto;
-  left: 6%;
-  top: 12%;
-  z-index: 3;
+  left: 16%;
+  top: 16%;
+  z-index: 1;
   opacity: 0;
   pointer-events: none;
 }
@@ -2688,87 +2747,149 @@ textarea {
 
 .peacock-shadow-left {
   left: 31%;
-  animation: perchShadowPulse 13s ease-in-out infinite;
+  opacity: 0;
 }
 
 .peacock-shadow-right {
   right: 31%;
-  animation: perchShadowPulse 13s ease-in-out 2.2s infinite;
+  opacity: 0;
 }
 
-@keyframes perchShadowPulse {
-  0%, 24%, 82%, 100% { transform: scale(1); opacity: 0.9; }
-  36%, 68% { transform: scale(0.35); opacity: 0.1; }
+#peacockSlot.is-flying-in .peacock-shadow-left {
+  animation: perchShadowLand 3.1s ease-out forwards;
+}
+
+#peacockSlot.is-flying-in .peacock-shadow-right {
+  animation: perchShadowLand 3.1s ease-out 0.12s forwards;
+}
+
+@keyframes perchShadowLand {
+  0%, 72% { transform: scale(0.3); opacity: 0; }
+  88% { transform: scale(1.06); opacity: 0.92; }
+  100% { transform: scale(1); opacity: 0.88; }
+}
+
+.peacock-flight-y {
+  position: relative;
+  width: 100%;
+  transform-origin: 65% 52%;
+  will-change: transform;
 }
 
 .peacock-actor-left {
   left: 20.5%;
-  animation: peacockFlyAndLandLeft 13s ease-in-out infinite;
+  opacity: 0;
+  transform: translate3d(-220px, 0, 0);
 }
 
-.peacock-actor-left .peacock-flap-wings {
-  animation: peacockWingsShow 13s ease-in-out infinite;
+.peacock-actor-left .peacock-flight-y {
+  transform: translate3d(0, -96px, 0) rotate(-14deg) scale(0.74);
+}
+
+#peacockSlot.is-flying-in .peacock-actor-left {
+  animation: peacockGlideX 3.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#peacockSlot.is-flying-in .peacock-actor-left .peacock-flight-y {
+  animation:
+    peacockGlideY 3.1s cubic-bezier(0.28, 0.85, 0.35, 1) forwards,
+    peacockPerchBreathe 5.5s ease-in-out 3.1s infinite;
+}
+
+#peacockSlot.is-flying-in .peacock-actor-left .peacock-flap-wings {
+  animation: peacockWingsLand 3.1s ease-out forwards;
 }
 
 .peacock-actor-left .pw-wing-f {
-  animation: peacockWingBeat 0.3s ease-in-out infinite alternate;
+  animation: peacockWingBeat 0.44s ease-in-out infinite alternate;
 }
 
 .peacock-actor-left .pw-wing-b {
-  animation: peacockWingBeat 0.3s ease-in-out 0.07s infinite alternate;
+  animation: peacockWingBeat 0.44s ease-in-out 0.08s infinite alternate;
 }
 
 .peacock-actor-right {
   right: 20.5%;
-  animation: peacockFlyAndLandRight 13s ease-in-out 2.2s infinite;
+  opacity: 0;
+  transform: scaleX(-1) translate3d(-220px, 0, 0);
 }
 
-.peacock-actor-right .peacock-flap-wings {
-  animation: peacockWingsShow 13s ease-in-out 2.2s infinite;
+.peacock-actor-right .peacock-flight-y {
+  transform: translate3d(0, -96px, 0) rotate(-14deg) scale(0.74);
+}
+
+#peacockSlot.is-flying-in .peacock-actor-right {
+  animation: peacockGlideXRight 3.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+}
+
+#peacockSlot.is-flying-in .peacock-actor-right .peacock-flight-y {
+  animation:
+    peacockGlideY 3.1s cubic-bezier(0.28, 0.85, 0.35, 1) 0.12s forwards,
+    peacockPerchBreathe 5.5s ease-in-out 3.22s infinite;
+}
+
+#peacockSlot.is-flying-in .peacock-actor-right .peacock-flap-wings {
+  animation: peacockWingsLand 3.1s ease-out 0.12s forwards;
+}
+
+.peacock-actor.is-fluttering .peacock-flight-y {
+  animation: peacockFlutterHop 3.2s cubic-bezier(0.37, 0, 0.63, 1) forwards !important;
+}
+
+.peacock-actor.is-fluttering .peacock-flap-wings {
+  animation: peacockFlutterWings 3.2s ease-in-out forwards !important;
+}
+
+@keyframes peacockFlutterHop {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  45% { transform: translate3d(8px, -22px, 0) rotate(-6deg) scale(0.98); }
+  88% { transform: translate3d(0, 1px, 0) rotate(0.5deg) scale(1.01, 0.98); }
+}
+
+@keyframes peacockFlutterWings {
+  0%, 100% { opacity: 0; }
+  18%, 74% { opacity: 0.85; }
 }
 
 .peacock-actor-right .pw-wing-f {
-  animation: peacockWingBeat 0.3s ease-in-out 2.2s infinite alternate;
+  animation: peacockWingBeat 0.44s ease-in-out 0.12s infinite alternate;
 }
 
 .peacock-actor-right .pw-wing-b {
-  animation: peacockWingBeat 0.3s ease-in-out 2.27s infinite alternate;
+  animation: peacockWingBeat 0.44s ease-in-out 0.2s infinite alternate;
 }
 
-@keyframes peacockWingsShow {
-  0%, 24%, 83%, 100% { opacity: 0; }
-  29%, 77% { opacity: 1; }
+@keyframes peacockWingsLand {
+  0% { opacity: 0.9; }
+  70% { opacity: 0.85; }
+  86%, 100% { opacity: 0; }
 }
 
 @keyframes peacockWingBeat {
-  0% { transform: scaleY(1) rotate(0deg); }
-  100% { transform: scaleY(-0.52) rotate(-15deg); }
+  0% { transform: rotate(8deg) scaleY(1); }
+  100% { transform: rotate(-20deg) scaleY(0.54); }
 }
 
-@keyframes peacockFlyAndLandLeft {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  12% { transform: translate3d(0, 0, 0) rotate(0.8deg) scale(1); }
-  24% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  28% { transform: translate3d(2px, 4px, 0) rotate(5deg) scale(1.02, 0.95); }
-  37% { transform: translate3d(24px, -48px, 0) rotate(18deg) scale(0.98); }
-  50% { transform: translate3d(58px, -78px, 0) rotate(14deg) scale(0.92); }
-  63% { transform: translate3d(34px, -54px, 0) rotate(8deg) scale(0.95); }
-  74% { transform: translate3d(8px, -14px, 0) rotate(-3deg) scale(1); }
-  80% { transform: translate3d(0, 2.5px, 0) rotate(1deg) scale(1.01, 0.97); }
-  85%, 94% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+@keyframes peacockGlideX {
+  0% { opacity: 0; transform: translate3d(-220px, 0, 0); }
+  12% { opacity: 1; }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-@keyframes peacockFlyAndLandRight {
-  0%, 100% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  12% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0.8deg) scale(1); }
-  24% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  28% { transform: scaleX(-1) translate3d(2px, 4px, 0) rotate(5deg) scale(1.02, 0.95); }
-  37% { transform: scaleX(-1) translate3d(24px, -48px, 0) rotate(18deg) scale(0.98); }
-  50% { transform: scaleX(-1) translate3d(58px, -78px, 0) rotate(14deg) scale(0.92); }
-  63% { transform: scaleX(-1) translate3d(34px, -54px, 0) rotate(8deg) scale(0.95); }
-  74% { transform: scaleX(-1) translate3d(8px, -14px, 0) rotate(-3deg) scale(1); }
-  80% { transform: scaleX(-1) translate3d(0, 2.5px, 0) rotate(1deg) scale(1.01, 0.97); }
-  85%, 94% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg) scale(1); }
+@keyframes peacockGlideXRight {
+  0% { opacity: 0; transform: scaleX(-1) translate3d(-220px, 0, 0); }
+  12% { opacity: 1; }
+  100% { opacity: 1; transform: scaleX(-1) translate3d(0, 0, 0); }
+}
+
+@keyframes peacockGlideY {
+  0% { transform: translate3d(0, -96px, 0) rotate(-14deg) scale(0.74); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes peacockPerchBreathe {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -1.5px, 0) rotate(0.7deg); }
 }
 
 .peacock-sparkle {
