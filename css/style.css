@@ -735,7 +735,20 @@ textarea {
   font-weight: 600;
   letter-spacing: 0.24em;
   text-shadow: 0 1px 10px rgba(255, 244, 228, 0.95);
+  transition: opacity 0.25s ease;
   animation: floatY 2.4s ease-in-out infinite;
+}
+
+.hero-scroll-cue.is-scrolled-past {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.countdown-toran {
+  display: block;
+  width: min(290px, 86%);
+  height: auto;
+  margin: 0 auto 6px;
 }
 
 .hero-scroll-cue svg {
@@ -859,12 +872,28 @@ textarea {
 .ganesh-emblem {
   position: relative;
   isolation: isolate;
-  width: 152px;
-  height: 152px;
-  margin: 8px auto 14px;
+  width: 164px;
+  height: 164px;
+  margin: 26px auto 24px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.ganesh-emblem::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 246, 218, 0.92) 0%,
+    rgba(255, 232, 172, 0.48) 45%,
+    rgba(253, 244, 232, 0) 74%
+  );
+  z-index: 0;
+  pointer-events: none;
+  animation: diyaHaloPulse 4.2s ease-in-out infinite;
 }
 
 .ganesh-chakra-glow {
@@ -895,10 +924,13 @@ textarea {
 
 .ganesh-emblem img {
   position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
+  z-index: 2;
+  width: 80%;
+  height: 80%;
   object-fit: contain;
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle, #000 62%, rgba(0, 0, 0, 0.7) 78%, transparent 96%);
+  mask-image: radial-gradient(circle, #000 62%, rgba(0, 0, 0, 0.7) 78%, transparent 96%);
 }
 
 .ganesh-svg {
@@ -965,14 +997,14 @@ textarea {
   position: relative;
 }
 
-.peacock-divider img,
+.peacock-divider > img,
 .peacock-svg {
   width: 100%;
   height: auto;
   display: block;
 }
 
-.peacock-divider img {
+.peacock-divider > img {
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 16%, black 86%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0%, black 16%, black 86%, transparent 100%);
 }
@@ -1401,7 +1433,7 @@ textarea {
 
 .event-art {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;
   width: 100%;
   overflow: hidden;
   background: #f5d8b8;
@@ -1417,7 +1449,7 @@ textarea {
 }
 
 .event-body {
-  padding: 22px 20px 24px;
+  padding: 18px 18px 20px;
   text-align: center;
   color: #fff2e0;
   position: relative;
@@ -1454,10 +1486,10 @@ textarea {
 
 .event-title {
   font-family: var(--font-serif);
-  font-size: 2.15rem;
+  font-size: 1.9rem;
   font-weight: 600;
   color: #fff6ea;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   line-height: 1.05;
 }
 
@@ -2480,3 +2512,750 @@ textarea {
 }
 
 
+
+/* ============================================================================
+   MITHILA KOHBAR & MANGAL KALASH COVER MEDALLION
+   ============================================================================ */
+.cover-mithila-frame {
+  position: absolute;
+  inset: 14px;
+  border: 1.5px solid rgba(228, 182, 104, 0.42);
+  border-radius: 22px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cover-mithila-frame::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(247, 217, 150, 0.32);
+  border-radius: 17px;
+}
+
+.mithila-kohbar-medallion {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  margin: 18px auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.kohbar-aura {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 217, 150, 0.35) 0%, rgba(201, 146, 71, 0.12) 55%, transparent 72%);
+  box-shadow: 0 0 36px rgba(247, 217, 150, 0.48), 0 0 70px rgba(228, 182, 104, 0.25);
+  animation: kohbarPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes kohbarPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.72; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes slowSpinKohbar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.kohbar-petal-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: slowSpinKohbar 48s linear infinite;
+}
+
+.kohbar-center-disc {
+  position: relative;
+  z-index: 2;
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  border: 2px solid #e4b668;
+  background: radial-gradient(circle at 35% 30%, #7d2535 0%, #4e141f 68%, #2d0910 100%);
+  box-shadow: inset 0 0 0 4px rgba(247, 217, 150, 0.22), 0 14px 36px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kalash-svg {
+  width: 88px;
+  height: 88px;
+}
+
+.cover-overlay.unrolling .mithila-kohbar-medallion {
+  transform: scale(1.22);
+  opacity: 0;
+}
+
+.cover-overlay.unrolling .cover-mithila-frame {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* ============================================================================
+   DUAL COUNTER-ROTATING GANESHA CHAKRAS
+   ============================================================================ */
+@keyframes ganeshChakraSpin {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(0, 0, 0) rotate(360deg); }
+}
+
+.ganesh-spin-chakra-outer {
+  position: absolute;
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform;
+  animation: ganeshChakraSpin 64s linear infinite reverse;
+}
+
+.ganesh-spin-chakra {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform;
+  animation: ganeshChakraSpin 42s linear infinite;
+}
+
+/* ============================================================================
+   LIVING PEACOCK BRIDGE SCENE
+   ============================================================================ */
+.peacock-living-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+
+.peacock-divider .peacock-actor {
+  position: absolute;
+  width: 20%;
+  top: 32%;
+  transform-origin: 65% 52%;
+  will-change: transform;
+}
+
+.peacock-divider .peacock-actor img {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.peacock-flap-wings {
+  position: absolute;
+  width: 68%;
+  height: auto;
+  left: 6%;
+  top: 12%;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pw-wing-f,
+.pw-wing-b {
+  transform-origin: 70px 48px;
+}
+
+.peacock-perch-shadow {
+  position: absolute;
+  top: 51%;
+  width: 6%;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(68, 28, 18, 0.34) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.peacock-shadow-left {
+  left: 31%;
+  animation: perchShadowPulse 13s ease-in-out infinite;
+}
+
+.peacock-shadow-right {
+  right: 31%;
+  animation: perchShadowPulse 13s ease-in-out 2.2s infinite;
+}
+
+@keyframes perchShadowPulse {
+  0%, 24%, 82%, 100% { transform: scale(1); opacity: 0.9; }
+  36%, 68% { transform: scale(0.35); opacity: 0.1; }
+}
+
+.peacock-actor-left {
+  left: 20.5%;
+  animation: peacockFlyAndLandLeft 13s ease-in-out infinite;
+}
+
+.peacock-actor-left .peacock-flap-wings {
+  animation: peacockWingsShow 13s ease-in-out infinite;
+}
+
+.peacock-actor-left .pw-wing-f {
+  animation: peacockWingBeat 0.3s ease-in-out infinite alternate;
+}
+
+.peacock-actor-left .pw-wing-b {
+  animation: peacockWingBeat 0.3s ease-in-out 0.07s infinite alternate;
+}
+
+.peacock-actor-right {
+  right: 20.5%;
+  animation: peacockFlyAndLandRight 13s ease-in-out 2.2s infinite;
+}
+
+.peacock-actor-right .peacock-flap-wings {
+  animation: peacockWingsShow 13s ease-in-out 2.2s infinite;
+}
+
+.peacock-actor-right .pw-wing-f {
+  animation: peacockWingBeat 0.3s ease-in-out 2.2s infinite alternate;
+}
+
+.peacock-actor-right .pw-wing-b {
+  animation: peacockWingBeat 0.3s ease-in-out 2.27s infinite alternate;
+}
+
+@keyframes peacockWingsShow {
+  0%, 24%, 83%, 100% { opacity: 0; }
+  29%, 77% { opacity: 1; }
+}
+
+@keyframes peacockWingBeat {
+  0% { transform: scaleY(1) rotate(0deg); }
+  100% { transform: scaleY(-0.52) rotate(-15deg); }
+}
+
+@keyframes peacockFlyAndLandLeft {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  12% { transform: translate3d(0, 0, 0) rotate(0.8deg) scale(1); }
+  24% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  28% { transform: translate3d(2px, 4px, 0) rotate(5deg) scale(1.02, 0.95); }
+  37% { transform: translate3d(24px, -48px, 0) rotate(18deg) scale(0.98); }
+  50% { transform: translate3d(58px, -78px, 0) rotate(14deg) scale(0.92); }
+  63% { transform: translate3d(34px, -54px, 0) rotate(8deg) scale(0.95); }
+  74% { transform: translate3d(8px, -14px, 0) rotate(-3deg) scale(1); }
+  80% { transform: translate3d(0, 2.5px, 0) rotate(1deg) scale(1.01, 0.97); }
+  85%, 94% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes peacockFlyAndLandRight {
+  0%, 100% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  12% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0.8deg) scale(1); }
+  24% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  28% { transform: scaleX(-1) translate3d(2px, 4px, 0) rotate(5deg) scale(1.02, 0.95); }
+  37% { transform: scaleX(-1) translate3d(24px, -48px, 0) rotate(18deg) scale(0.98); }
+  50% { transform: scaleX(-1) translate3d(58px, -78px, 0) rotate(14deg) scale(0.92); }
+  63% { transform: scaleX(-1) translate3d(34px, -54px, 0) rotate(8deg) scale(0.95); }
+  74% { transform: scaleX(-1) translate3d(8px, -14px, 0) rotate(-3deg) scale(1); }
+  80% { transform: scaleX(-1) translate3d(0, 2.5px, 0) rotate(1deg) scale(1.01, 0.97); }
+  85%, 94% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+
+.peacock-sparkle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8dc 0%, #f5c96b 45%, transparent 75%);
+  animation: featherTwinkle var(--d) ease-in-out var(--delay) infinite;
+}
+
+@keyframes featherTwinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  50% { opacity: 0.95; transform: scale(1.35); }
+}
+
+.flying-bird {
+  position: absolute;
+  width: 44px;
+  height: 25px;
+  opacity: 0;
+  z-index: 4;
+  filter: drop-shadow(0 2px 4px rgba(31, 78, 120, 0.2));
+}
+
+.flying-bird-1 {
+  top: 12%;
+  left: -12%;
+  animation: birdGlideRight 13s linear infinite;
+}
+
+.flying-bird-2 {
+  top: 20%;
+  right: -12%;
+  width: 36px;
+  height: 20px;
+  animation: birdGlideLeft 16s linear 4.5s infinite;
+}
+
+.bird-wing-front,
+.bird-wing-back {
+  transform-origin: 28px 20px;
+  animation: wingFlap 0.72s ease-in-out infinite alternate;
+}
+
+.bird-wing-back {
+  animation-delay: 0.08s;
+}
+
+@keyframes wingFlap {
+  0% { transform: scaleY(1) rotate(0deg); }
+  100% { transform: scaleY(-0.55) rotate(-8deg); }
+}
+
+@keyframes birdGlideRight {
+  0% { transform: translate3d(0, 14px, 0) scale(0.85); opacity: 0; }
+  10% { opacity: 0.92; }
+  50% { transform: translate3d(62vw, -12px, 0) scale(1); opacity: 0.95; }
+  90% { opacity: 0.85; }
+  100% { transform: translate3d(120vw, -24px, 0) scale(0.82); opacity: 0; }
+}
+
+@keyframes birdGlideLeft {
+  0% { transform: translate3d(0, 10px, 0) scaleX(-1) scale(0.82); opacity: 0; }
+  12% { opacity: 0.88; }
+  50% { transform: translate3d(-58vw, -14px, 0) scaleX(-1) scale(0.96); opacity: 0.92; }
+  88% { opacity: 0.8; }
+  100% { transform: translate3d(-118vw, -22px, 0) scaleX(-1) scale(0.8); opacity: 0; }
+}
+
+.bird-flock-wrap {
+  position: absolute;
+  width: 140px;
+  height: 80px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bird-flock-left {
+  top: 5%;
+  left: -18%;
+  animation: flockSlowGlide 28s linear infinite;
+}
+
+.bird-flock-right {
+  top: 14%;
+  right: -18%;
+  animation: flockSlowGlideRight 32s linear 5s infinite;
+}
+
+.flock-bird {
+  position: absolute;
+  left: var(--fx);
+  top: var(--fy);
+  width: var(--fs);
+  height: auto;
+  opacity: 0.95;
+  filter: drop-shadow(0 2px 3px rgba(44, 23, 20, 0.2));
+}
+
+.flock-wing {
+  transform-origin: 16px 10px;
+  animation: flockSlowFlap 1.65s ease-in-out var(--fd) infinite alternate;
+}
+
+@keyframes flockSlowFlap {
+  0% { transform: scaleY(1) translateY(0); }
+  100% { transform: scaleY(-0.45) translateY(2px); }
+}
+
+@keyframes flockSlowGlide {
+  0% { transform: translate3d(0, 16px, 0) scale(0.9); opacity: 0; }
+  8% { opacity: 0.88; }
+  50% { transform: translate3d(62vw, -10px, 0) scale(1); opacity: 0.92; }
+  92% { opacity: 0.82; }
+  100% { transform: translate3d(128vw, -24px, 0) scale(0.85); opacity: 0; }
+}
+
+@keyframes flockSlowGlideRight {
+  0% { transform: translate3d(0, 12px, 0) scaleX(-1) scale(0.88); opacity: 0; }
+  8% { opacity: 0.86; }
+  50% { transform: translate3d(-62vw, -12px, 0) scaleX(-1) scale(0.98); opacity: 0.9; }
+  92% { opacity: 0.8; }
+  100% { transform: translate3d(-128vw, -22px, 0) scaleX(-1) scale(0.84); opacity: 0; }
+}
+
+/* ============================================================================
+   LIVING LAKE FOOTER SCENE (SWANS, KOI, DIYAS & FIREFLIES)
+   ============================================================================ */
+.lake-sub-fish {
+  position: absolute;
+  width: 34px;
+  height: 16px;
+  z-index: 1;
+  opacity: 0.62;
+  filter: blur(0.45px);
+  mix-blend-mode: multiply;
+}
+
+.sub-fish-tail {
+  transform-origin: 17px 14px;
+  animation: fishTailWag 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes fishTailWag {
+  0% { transform: rotate(-14deg); }
+  100% { transform: rotate(14deg); }
+}
+
+.lake-sub-fish-1 { bottom: 6%; left: 41%; animation: subFishSwimA 8.5s ease-in-out infinite; }
+.lake-sub-fish-2 { bottom: 11%; left: 52%; width: 28px; height: 13px; opacity: 0.54; animation: subFishSwimB 10.2s ease-in-out 1.4s infinite; }
+.lake-sub-fish-3 { bottom: 17%; left: 43%; width: 24px; height: 11px; opacity: 0.48; animation: subFishSwimA 11.8s ease-in-out 3.2s infinite; }
+.lake-sub-fish-4 { bottom: 21%; left: 51%; width: 22px; height: 10px; opacity: 0.45; animation: subFishSwimB 9.4s ease-in-out 0.8s infinite; }
+
+@keyframes subFishSwimA {
+  0%, 100% { transform: translate3d(-12px, 0, 0); }
+  48% { transform: translate3d(26px, -4px, 0); }
+  50% { transform: translate3d(26px, -4px, 0) scaleX(-1); }
+  98% { transform: translate3d(-12px, 2px, 0) scaleX(-1); }
+}
+
+@keyframes subFishSwimB {
+  0%, 100% { transform: translate3d(14px, 0, 0) scaleX(-1); }
+  48% { transform: translate3d(-24px, 3px, 0) scaleX(-1); }
+  50% { transform: translate3d(-24px, 3px, 0) scaleX(1); }
+  98% { transform: translate3d(14px, -2px, 0) scaleX(1); }
+}
+
+.lake-swan {
+  position: absolute;
+  width: 54px;
+  height: 38px;
+  z-index: 2;
+  filter: drop-shadow(0 2px 5px rgba(58, 22, 16, 0.22));
+}
+
+.lake-swan-1 { bottom: 13%; left: 42%; animation: swanSwimRight 10s ease-in-out infinite; }
+.lake-swan-2 { bottom: 24%; left: 50%; width: 44px; height: 31px; animation: swanSwimLeft 12s ease-in-out 1.5s infinite; }
+
+@keyframes swanSwimRight {
+  0%, 100% { transform: translate3d(-10px, 0, 0) rotate(-1deg); }
+  25% { transform: translate3d(8px, -2px, 0) rotate(1.5deg); }
+  50% { transform: translate3d(18px, 1px, 0) scaleX(-1) rotate(-1deg); }
+  75% { transform: translate3d(2px, -2px, 0) scaleX(-1) rotate(1.5deg); }
+}
+
+@keyframes swanSwimLeft {
+  0%, 100% { transform: translate3d(10px, 0, 0) scaleX(-1) rotate(1deg); }
+  25% { transform: translate3d(-8px, -2px, 0) scaleX(-1) rotate(-1.5deg); }
+  50% { transform: translate3d(-16px, 1px, 0) scaleX(1) rotate(1deg); }
+  75% { transform: translate3d(-2px, -2px, 0) scaleX(1) rotate(-1.5deg); }
+}
+
+.lake-fish {
+  position: absolute;
+  width: 38px;
+  height: 19px;
+  z-index: 2;
+  opacity: 0;
+  filter: drop-shadow(0 2px 4px rgba(58, 22, 16, 0.25));
+}
+
+.lake-fish-1 { bottom: 7%; left: 44%; animation: fishLeap 5.8s ease-in-out infinite; }
+.lake-fish-2 { bottom: 16%; left: 49%; width: 32px; height: 16px; animation: fishLeapFlip 7.2s ease-in-out 2.4s infinite; }
+
+@keyframes fishLeap {
+  0%, 55%, 100% { transform: translate3d(0, 8px, 0) rotate(-14deg); opacity: 0; }
+  70% { transform: translate3d(14px, -14px, 0) rotate(8deg); opacity: 0.96; }
+  84% { transform: translate3d(28px, 8px, 0) rotate(28deg); opacity: 0; }
+}
+
+@keyframes fishLeapFlip {
+  0%, 55%, 100% { transform: translate3d(0, 8px, 0) scaleX(-1) rotate(-14deg); opacity: 0; }
+  70% { transform: translate3d(-14px, -13px, 0) scaleX(-1) rotate(8deg); opacity: 0.94; }
+  84% { transform: translate3d(-26px, 8px, 0) scaleX(-1) rotate(28deg); opacity: 0; }
+}
+
+.lake-diya {
+  position: absolute;
+  width: 26px;
+  height: 23px;
+  z-index: 2;
+  filter: drop-shadow(0 0 6px rgba(255, 194, 72, 0.55));
+}
+
+.lake-diya-1 { bottom: 9%; left: 40%; animation: diyaBob 4.2s ease-in-out infinite; }
+.lake-diya-2 { bottom: 11%; left: 55%; animation: diyaBob 4.8s ease-in-out 1.4s infinite; }
+
+@keyframes diyaBob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  50% { transform: translate3d(4px, -3px, 0) rotate(2deg); }
+}
+
+.diya-tiny-flame {
+  transform-origin: 20px 20px;
+  animation: flameFlicker 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes flameFlicker {
+  0% { transform: scaleY(0.92) skewX(-2deg); opacity: 0.9; }
+  100% { transform: scaleY(1.08) skewX(2deg); opacity: 1; }
+}
+
+.lake-splash {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 245, 224, 0.7) 55%, transparent 100%);
+  opacity: 0;
+  animation: splashUp var(--d) ease-out var(--delay) infinite;
+}
+
+@keyframes splashUp {
+  0% { transform: translate3d(0, 6px, 0) scale(0.4); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translate3d(0, -18px, 0) scale(1.2); opacity: 0; }
+}
+
+.lake-ripple {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 34px;
+  height: 10px;
+  margin-left: -17px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(255, 248, 228, 0.75);
+  opacity: 0;
+  animation: rippleExpand var(--d) ease-out var(--delay) infinite;
+}
+
+@keyframes rippleExpand {
+  0% { transform: scale(0.35); opacity: 0.85; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+.fx-firefly {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9d6 0%, #f5c156 50%, transparent 80%);
+  box-shadow: 0 0 8px rgba(255, 212, 112, 0.85);
+  animation: fireflyFloat var(--d) ease-in-out var(--delay) infinite;
+}
+
+@keyframes fireflyFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0.25; }
+  50% { transform: translate3d(8px, -16px, 0) scale(1.25); opacity: 0.95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ganesh-spin-chakra,
+  .ganesh-spin-chakra-outer,
+  .kohbar-petal-ring,
+  .kohbar-aura,
+  .peacock-living-fx,
+  .fx-firefly,
+  .lake-swan,
+  .lake-sub-fish,
+  .lake-fish,
+  .lake-diya,
+  .lake-splash,
+  .lake-ripple {
+    animation: none !important;
+  }
+  .peacock-living-fx,
+  .lake-swan,
+  .lake-sub-fish,
+  .lake-fish,
+  .lake-diya,
+  .lake-splash,
+  .lake-ripple,
+  .fx-firefly {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   LUXURY MITHILA KOHBAR & TWIN-FISH ROYAL SEAL (R & R CREST)
+   ============================================================================ */
+.footer-crest {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  margin: 18px auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-crest .crest-ring {
+  position: relative;
+  z-index: 2;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 2px solid #c99247;
+  background: radial-gradient(circle, #fdf4e8 0%, #f5dec5 100%);
+  box-shadow: inset 0 0 0 4px rgba(201, 146, 71, 0.2), 0 10px 24px rgba(58, 22, 16, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #641d2d;
+}
+
+.footer-crest-luxury {
+  width: 296px;
+  height: 238px;
+  margin: 16px auto 14px;
+}
+
+.footer-crest-luxury::before {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  left: 50%;
+  top: 50%;
+  margin-left: -105px;
+  margin-top: -105px;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 246, 218, 0.88) 0%,
+    rgba(255, 232, 172, 0.44) 44%,
+    rgba(247, 227, 204, 0) 72%
+  );
+  animation: diyaHaloPulse 4.2s ease-in-out infinite;
+}
+
+.footer-crest-luxury .kohbar-halo-outer-svg {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  left: 50%;
+  top: 50%;
+  margin-left: -85px;
+  margin-top: -85px;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform;
+  animation: ganeshChakraSpin 64s linear infinite reverse;
+}
+
+.footer-crest-luxury .kohbar-halo-svg {
+  position: absolute;
+  width: 136px;
+  height: 136px;
+  left: 50%;
+  top: 50%;
+  margin-left: -68px;
+  margin-top: -68px;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform;
+  animation: ganeshChakraSpin 42s linear infinite;
+}
+
+.kohbar-frame-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(58, 22, 16, 0.16));
+}
+
+.crest-ring-luxury {
+  width: 90px !important;
+  height: 90px !important;
+  z-index: 3 !important;
+  overflow: hidden;
+  border: 2.5px solid #c99247 !important;
+  background: radial-gradient(circle at 32% 28%, #fffaf0 0%, #f8e6d2 62%, #ebd0ae 100%) !important;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 252, 245, 0.85),
+    inset 0 0 0 5px rgba(185, 134, 69, 0.45),
+    0 12px 26px rgba(58, 22, 16, 0.22) !important;
+}
+
+.crest-ring-luxury::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.72) 48%,
+    rgba(255, 236, 179, 0.45) 54%,
+    transparent 64%
+  );
+  transform: translateX(-100%);
+  animation: crestSheenSweep 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes crestSheenSweep {
+  0%, 55% { transform: translateX(-110%); }
+  100% { transform: translateX(110%); }
+}
+
+.crest-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #641d2d;
+  line-height: 1;
+}
+
+.crest-monogram em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: #9c661c;
+  margin: 0;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ganesh-emblem::before,
+  .footer-crest-luxury::before,
+  .footer-crest-luxury .kohbar-halo-outer-svg,
+  .footer-crest-luxury .kohbar-halo-svg,
+  .crest-ring-luxury::after {
+    animation: none !important;
+  }
+}

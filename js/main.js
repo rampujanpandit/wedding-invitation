@@ -84,38 +84,254 @@
     applyImageSlot("ganeshSlot", cfg.assets.ganeshImage, "Lord Ganesha");
     const ganeshSlot = document.getElementById("ganeshSlot");
     if (ganeshSlot && cfg.assets.ganeshImage) {
-      const rays = Array.from({ length: 16 }, (_, i) => {
-        const a = (i * 22.5 * Math.PI) / 180;
-        const x1 = (60 + Math.cos(a) * 39).toFixed(1);
-        const y1 = (60 + Math.sin(a) * 39).toFixed(1);
-        const x2 = (60 + Math.cos(a) * 52).toFixed(1);
-        const y2 = (60 + Math.sin(a) * 52).toFixed(1);
-        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
-      }).join("");
-      const dots = Array.from({ length: 16 }, (_, i) => {
-        const a = ((i * 22.5 + 11.25) * Math.PI) / 180;
-        const cx = (60 + Math.cos(a) * 46).toFixed(1);
-        const cy = (60 + Math.sin(a) * 46).toFixed(1);
-        return `<circle cx="${cx}" cy="${cy}" r="1.4" />`;
-      }).join("");
       ganeshSlot.insertAdjacentHTML(
         "afterbegin",
         `<span class="ganesh-chakra-glow" aria-hidden="true"></span>
-         <svg viewBox="0 0 120 120" class="ganesh-chakra" aria-hidden="true">
-           <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2.5 4.5" opacity="0.72" />
-           <circle cx="60" cy="60" r="39" fill="none" stroke="currentColor" stroke-width="0.85" opacity="0.55" />
-           <g stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.58">${rays}</g>
-           <g fill="currentColor" opacity="0.65">${dots}</g>
+         <svg class="ganesh-spin-chakra-outer" viewBox="0 0 280 280" fill="none" aria-hidden="true">
+           <g stroke="#c99247" stroke-width="1" fill="rgba(228, 182, 104, 0.1)" opacity="0.82">
+             ${Array.from({ length: 32 }, (_, i) => `<path d="M140 8 Q146 16 140 22 Q134 16 140 8 Z" transform="rotate(${i * 11.25} 140 140)"/>`).join("")}
+           </g>
+           <g fill="rgba(201, 146, 71, 0.28)" stroke="#a86d28" stroke-width="1" opacity="0.92">
+             ${Array.from({ length: 8 }, (_, i) => `<g transform="rotate(${i * 45} 140 140)"><path d="M140 2 L145 10 L140 15 L135 10 Z"/><circle cx="140" cy="18" r="2.2" fill="#d96b38"/></g>`).join("")}
+           </g>
+           <circle cx="140" cy="140" r="120" stroke="#c99247" stroke-width="0.9" stroke-dasharray="2 5" opacity="0.68"/>
+           <circle cx="140" cy="140" r="133" stroke="#c99247" stroke-width="0.7" opacity="0.35"/>
+         </svg>
+         <svg class="ganesh-spin-chakra" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+           <g fill="rgba(201, 146, 71, 0.16)" stroke="#c99247" stroke-width="0.95" opacity="0.88">
+             ${Array.from({ length: 24 }, (_, i) => `<path d="M120 3 Q125 9 120 14 Q115 9 120 3 Z" transform="rotate(${i * 15} 120 120)"/>`).join("")}
+           </g>
+           <circle cx="120" cy="120" r="108" stroke="#c99247" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.88"/>
+           <circle cx="120" cy="120" r="103" stroke="#c99247" stroke-width="0.8" opacity="0.45"/>
+           <g stroke="#c99247" stroke-width="1.25" stroke-linecap="round" opacity="0.82">
+             ${Array.from({ length: 24 }, (_, i) => `<line x1="120" y1="18" x2="120" y2="29" transform="rotate(${i * 15} 120 120)"/>`).join("")}
+           </g>
+           <g fill="#c99247" opacity="0.92">
+             ${Array.from({ length: 24 }, (_, i) => `<circle cx="120" cy="23.5" r="1.8" transform="rotate(${i * 15 + 7.5} 120 120)"/>`).join("")}
+           </g>
+           <g fill="rgba(228, 182, 104, 0.35)" stroke="#c99247" stroke-width="0.9" opacity="0.85">
+             ${Array.from({ length: 12 }, (_, i) => `<polygon points="120,28 123,32 120,36 117,32" transform="rotate(${i * 30} 120 120)"/>`).join("")}
+           </g>
+           <circle cx="120" cy="120" r="88" stroke="#c99247" stroke-width="1.15" opacity="0.65"/>
+           <circle cx="120" cy="120" r="84" stroke="#c99247" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.5"/>
          </svg>`
       );
     }
     applyImageSlot("peacockSlot", cfg.assets.peacockImage, "Royal Peacock Garden");
+    const peacockSlot = document.getElementById("peacockSlot");
+    if (peacockSlot && cfg.assets.peacockImage) {
+      peacockSlot.insertAdjacentHTML(
+        "beforeend",
+        `<div class="peacock-living-fx" aria-hidden="true">
+          <span class="peacock-perch-shadow peacock-shadow-left"></span>
+          <span class="peacock-perch-shadow peacock-shadow-right"></span>
+          <div class="peacock-actor peacock-actor-left">
+            <svg class="peacock-flap-wings" viewBox="0 0 120 80" fill="none">
+              <defs>
+                <linearGradient id="pwWingBack" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#22557d" stop-opacity="0.72"/>
+                  <stop offset="60%" stop-color="#2f7e6e" stop-opacity="0.68"/>
+                  <stop offset="100%" stop-color="#d4be96" stop-opacity="0.45"/>
+                </linearGradient>
+                <linearGradient id="pwWingFront" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e4b73" stop-opacity="0.88"/>
+                  <stop offset="48%" stop-color="#2f856e" stop-opacity="0.82"/>
+                  <stop offset="82%" stop-color="#cfb484" stop-opacity="0.75"/>
+                  <stop offset="100%" stop-color="#f2dec0" stop-opacity="0.5"/>
+                </linearGradient>
+              </defs>
+              <path class="pw-wing-b" d="M74 48 Q56 16 20 12 L27 20 L16 21 L26 28 L18 32 Q36 44 74 48 Z" fill="url(#pwWingBack)"/>
+              <path class="pw-wing-f" d="M72 50 Q50 20 12 22 L22 29 L11 32 L24 38 L16 42 Q40 50 72 50 Z" fill="url(#pwWingFront)"/>
+              <path d="M68 48 Q46 30 22 30 M66 49 Q44 37 24 38" stroke="#e9d2aa" stroke-width="0.8" opacity="0.65"/>
+            </svg>
+            <img src="assets/images/peacock-cutout.png" alt="" />
+          </div>
+          <div class="peacock-actor peacock-actor-right">
+            <svg class="peacock-flap-wings" viewBox="0 0 120 80" fill="none">
+              <path class="pw-wing-b" d="M74 48 Q56 16 20 12 L27 20 L16 21 L26 28 L18 32 Q36 44 74 48 Z" fill="url(#pwWingBack)"/>
+              <path class="pw-wing-f" d="M72 50 Q50 20 12 22 L22 29 L11 32 L24 38 L16 42 Q40 50 72 50 Z" fill="url(#pwWingFront)"/>
+              <path d="M68 48 Q46 30 22 30 M66 49 Q44 37 24 38" stroke="#e9d2aa" stroke-width="0.8" opacity="0.65"/>
+            </svg>
+            <img src="assets/images/peacock-cutout.png" alt="" />
+          </div>
+          <span class="peacock-sparkle" style="--x:28%;--y:62%;--d:3.2s;--delay:0s;"></span>
+          <span class="peacock-sparkle" style="--x:33%;--y:72%;--d:3.8s;--delay:1.1s;"></span>
+          <span class="peacock-sparkle" style="--x:67%;--y:60%;--d:3.5s;--delay:0.6s;"></span>
+          <span class="peacock-sparkle" style="--x:72%;--y:74%;--d:4.1s;--delay:1.7s;"></span>
+          <svg class="flying-bird flying-bird-1" viewBox="0 0 64 36" fill="none">
+            <path class="bird-wing-back" d="M30 18 Q18 2 4 10 Q16 14 26 20 Z" fill="#1f6e62" opacity="0.82"/>
+            <path d="M22 20 Q34 15 44 19 Q50 14 55 15 Q51 19 46 21 Q36 25 22 23 L10 28 L16 22 Z" fill="#1f4e78"/>
+            <path class="bird-wing-front" d="M28 19 Q16 4 2 14 Q16 18 26 21 Z" fill="#2d8f72"/>
+            <circle cx="51" cy="15.5" r="0.9" fill="#fdf4e8"/>
+          </svg>
+          <svg class="flying-bird flying-bird-2" viewBox="0 0 64 36" fill="none">
+            <path class="bird-wing-back" d="M30 18 Q18 2 4 10 Q16 14 26 20 Z" fill="#1f6e62" opacity="0.82"/>
+            <path d="M22 20 Q34 15 44 19 Q50 14 55 15 Q51 19 46 21 Q36 25 22 23 L10 28 L16 22 Z" fill="#1f4e78"/>
+            <path class="bird-wing-front" d="M28 19 Q16 4 2 14 Q16 18 26 21 Z" fill="#2d8f72"/>
+            <circle cx="51" cy="15.5" r="0.9" fill="#fdf4e8"/>
+          </svg>
+          <div class="bird-flock-wrap bird-flock-left">
+            ${[
+              { x: 0, y: 18, s: 23, d: 0 },
+              { x: -24, y: 8, s: 20, d: 0.2 },
+              { x: -22, y: 30, s: 20, d: 0.45 },
+              { x: -46, y: 2, s: 18, d: 0.1 },
+              { x: -44, y: 40, s: 18, d: 0.6 },
+              { x: -68, y: -4, s: 16, d: 0.35 },
+              { x: -66, y: 48, s: 16, d: 0.75 },
+              { x: -90, y: 4, s: 15, d: 0.5 },
+              { x: -88, y: 54, s: 15, d: 0.25 },
+              { x: -110, y: 12, s: 14, d: 0.65 },
+              { x: -108, y: 60, s: 14, d: 0.4 },
+            ]
+              .map(
+                (b, i) => `<svg class="flock-bird" style="--fx:${b.x}px;--fy:${b.y}px;--fs:${b.s}px;--fd:${b.d}s;" viewBox="0 0 36 20" fill="none">
+                  <path class="flock-wing" d="M2 13 Q9 2 18 11 Q27 2 34 13 Q26 10 18 14 Q10 10 2 13 Z" fill="${i % 2 === 0 ? "#0d3b66" : "#1b6b54"}" stroke="#e8a838" stroke-width="0.7"/>
+                  <ellipse cx="18" cy="13" rx="3.2" ry="1.6" fill="#0b2d4d"/>
+                </svg>`
+              )
+              .join("")}
+          </div>
+          <div class="bird-flock-wrap bird-flock-right">
+            ${[
+              { x: 0, y: 22, s: 21, d: 0.15 },
+              { x: -22, y: 12, s: 18, d: 0.35 },
+              { x: -20, y: 32, s: 18, d: 0.55 },
+              { x: -42, y: 4, s: 16, d: 0.2 },
+              { x: -40, y: 42, s: 16, d: 0.7 },
+              { x: -64, y: -2, s: 15, d: 0.4 },
+              { x: -62, y: 50, s: 15, d: 0.1 },
+              { x: -84, y: 6, s: 14, d: 0.6 },
+              { x: -82, y: 56, s: 14, d: 0.3 },
+              { x: -104, y: 14, s: 13, d: 0.5 },
+            ]
+              .map(
+                (b, i) => `<svg class="flock-bird" style="--fx:${b.x}px;--fy:${b.y}px;--fs:${b.s}px;--fd:${b.d}s;" viewBox="0 0 36 20" fill="none">
+                  <path class="flock-wing" d="M2 13 Q9 2 18 11 Q27 2 34 13 Q26 10 18 14 Q10 10 2 13 Z" fill="${i % 2 === 0 ? "#641d2d" : "#b54524"}" stroke="#f2b84b" stroke-width="0.7"/>
+                  <ellipse cx="18" cy="13" rx="3.2" ry="1.6" fill="#4e141f"/>
+                </svg>`
+              )
+              .join("")}
+          </div>
+        </div>`
+      );
+    }
     applyImageSlot("footerArtSlot", cfg.assets.footerImage, "Royal Elephants");
     const footerSlot = document.getElementById("footerArtSlot");
     if (footerSlot && cfg.assets.footerImage) {
       footerSlot.insertAdjacentHTML(
         "beforeend",
-        `<div class="footer-living-fx" aria-hidden="true"><span class="fx-lotus-halo"></span><span class="fx-water-shimmer"></span></div>`
+        `<div class="footer-living-fx" aria-hidden="true">
+          <span class="fx-lotus-halo"></span>
+          <span class="fx-water-shimmer"></span>
+          <svg class="lake-swan lake-swan-1" viewBox="0 0 90 68" fill="none">
+            <defs>
+              <linearGradient id="swanRealBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fffdf8"/>
+                <stop offset="52%" stop-color="#f5e7d3"/>
+                <stop offset="100%" stop-color="#cfa984"/>
+              </linearGradient>
+              <linearGradient id="swanWingShade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffbf2"/>
+                <stop offset="70%" stop-color="#ecd4b7"/>
+                <stop offset="100%" stop-color="#b98f68"/>
+              </linearGradient>
+              <linearGradient id="swanReflect" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f5e7d3" stop-opacity="0.38"/>
+                <stop offset="100%" stop-color="#f5e7d3" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 46 Q28 54 46 53 Q55 53 56 61 Q54 65 50 61 Q48 56 44 55 Q30 55 18 46 Z" fill="url(#swanReflect)"/>
+            <ellipse cx="42" cy="45" rx="26" ry="2.8" stroke="#fff7e2" stroke-width="0.7" opacity="0.5"/>
+            <ellipse cx="42" cy="45" rx="33" ry="3.8" stroke="#f7dfc0" stroke-width="0.5" opacity="0.32"/>
+            <path d="M14 41 Q20 26 35 27 Q49 26 54 36 Q55 43 42 44 L18 44 Z" fill="url(#swanRealBody)"/>
+            <path d="M18 37 Q27 23 43 29 Q48 34 40 39 Q28 41 18 37 Z" fill="url(#swanWingShade)"/>
+            <path d="M22 33 Q31 26 41 31" stroke="#b98f68" stroke-width="0.6" opacity="0.55"/>
+            <path d="M24 36 Q32 31 40 35" stroke="#b98f68" stroke-width="0.5" opacity="0.45"/>
+            <path d="M49 38 Q54 27 52 17 Q51 10 57 9 Q62 9 62 13 Q60 14.5 57 14 Q55.5 19 57 29 Q57 39 50 42 Z" fill="url(#swanRealBody)"/>
+            <path d="M52 17 Q54 25 53 35" stroke="#cfa984" stroke-width="1" opacity="0.45"/>
+            <path d="M62 11.5 L68.5 13 L62 14.2 Z" fill="#d96a38"/>
+            <path d="M61 11.5 Q62.5 11 63.5 12" stroke="#5a2614" stroke-width="0.8"/>
+            <circle cx="59.2" cy="11.6" r="0.9" fill="#2c1714"/>
+          </svg>
+          <svg class="lake-swan lake-swan-2" viewBox="0 0 90 68" fill="none">
+            <path d="M18 46 Q28 54 46 53 Q55 53 56 61 Q54 65 50 61 Q48 56 44 55 Q30 55 18 46 Z" fill="url(#swanReflect)"/>
+            <ellipse cx="42" cy="45" rx="24" ry="2.5" stroke="#fff7e2" stroke-width="0.65" opacity="0.45"/>
+            <path d="M14 41 Q20 26 35 27 Q49 26 54 36 Q55 43 42 44 L18 44 Z" fill="url(#swanRealBody)"/>
+            <path d="M18 37 Q27 23 43 29 Q48 34 40 39 Q28 41 18 37 Z" fill="url(#swanWingShade)"/>
+            <path d="M49 38 Q54 27 52 17 Q51 10 57 9 Q62 9 62 13 Q60 14.5 57 14 Q55.5 19 57 29 Q57 39 50 42 Z" fill="url(#swanRealBody)"/>
+            <path d="M62 11.5 L68.5 13 L62 14.2 Z" fill="#d96a38"/>
+            <circle cx="59.2" cy="11.6" r="0.9" fill="#2c1714"/>
+          </svg>
+          <svg class="lake-sub-fish lake-sub-fish-1" viewBox="0 0 60 28" fill="none">
+            <path d="M16 14 Q28 6 46 13 Q51 14 46 15 Q28 22 16 14 Z" fill="url(#koiReal)"/>
+            <path class="sub-fish-tail" d="M17 14 L5 7 L9 14 L5 21 Z" fill="#e56b38" opacity="0.85"/>
+            <circle cx="42" cy="13" r="1" fill="#2c1714" opacity="0.7"/>
+          </svg>
+          <svg class="lake-sub-fish lake-sub-fish-2" viewBox="0 0 60 28" fill="none">
+            <path d="M16 14 Q28 6 46 13 Q51 14 46 15 Q28 22 16 14 Z" fill="url(#koiReal)"/>
+            <path class="sub-fish-tail" d="M17 14 L5 7 L9 14 L5 21 Z" fill="#e56b38" opacity="0.85"/>
+            <circle cx="42" cy="13" r="1" fill="#2c1714" opacity="0.7"/>
+          </svg>
+          <svg class="lake-sub-fish lake-sub-fish-3" viewBox="0 0 60 28" fill="none">
+            <path d="M16 14 Q28 7 45 13 Q50 14 45 15 Q28 21 16 14 Z" fill="#d99a48"/>
+            <path class="sub-fish-tail" d="M17 14 L6 8 L10 14 L6 20 Z" fill="#c98032" opacity="0.85"/>
+          </svg>
+          <svg class="lake-sub-fish lake-sub-fish-4" viewBox="0 0 60 28" fill="none">
+            <path d="M16 14 Q28 7 45 13 Q50 14 45 15 Q28 21 16 14 Z" fill="#e57a48"/>
+            <path class="sub-fish-tail" d="M17 14 L6 8 L10 14 L6 20 Z" fill="#c95a2b" opacity="0.85"/>
+          </svg>
+          <svg class="lake-fish lake-fish-1" viewBox="0 0 60 30" fill="none">
+            <defs>
+              <linearGradient id="koiReal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffd573"/>
+                <stop offset="50%" stop-color="#e56b38"/>
+                <stop offset="100%" stop-color="#a82a24"/>
+              </linearGradient>
+            </defs>
+            <path d="M14 15 Q28 5 46 13 Q52 15 46 17 Q28 25 14 15 Z" fill="url(#koiReal)"/>
+            <path d="M15 15 L4 7 L9 15 L4 23 Z" fill="#e88248" opacity="0.82"/>
+            <path d="M27 9 Q32 4 36 9" fill="#ffd573" opacity="0.78"/>
+            <path d="M24 12 Q27 15 24 18 M32 11 Q35 15 32 19" stroke="#7d2219" stroke-width="0.6" opacity="0.45"/>
+            <circle cx="42" cy="13.5" r="1.2" fill="#fffaf0"/>
+            <circle cx="42.3" cy="13.5" r="0.6" fill="#2c1714"/>
+          </svg>
+          <svg class="lake-fish lake-fish-2" viewBox="0 0 60 30" fill="none">
+            <path d="M14 15 Q28 5 46 13 Q52 15 46 17 Q28 25 14 15 Z" fill="url(#koiReal)"/>
+            <path d="M15 15 L4 7 L9 15 L4 23 Z" fill="#e88248" opacity="0.82"/>
+            <circle cx="42" cy="13.5" r="1.2" fill="#fffaf0"/>
+            <circle cx="42.3" cy="13.5" r="0.6" fill="#2c1714"/>
+          </svg>
+          <svg class="lake-diya lake-diya-1" viewBox="0 0 40 36" fill="none">
+            <defs>
+              <radialGradient id="diyaWaterGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffd978" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#ffd978" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="20" cy="27" rx="17" ry="6" fill="url(#diyaWaterGlow)"/>
+            <ellipse cx="20" cy="26" rx="13" ry="3.5" fill="#4f7b46" opacity="0.88"/>
+            <path d="M12 22 Q20 26 28 22 Q25 27 20 27 Q15 27 12 22 Z" fill="#cf8e38"/>
+            <path class="diya-tiny-flame" d="M20 9 C23 14 23 18 20 21 C17 18 17 14 20 9 Z" fill="#ffbf42"/>
+            <path class="diya-tiny-flame" d="M20 13 C21.5 16 21.5 18.5 20 20 C18.5 18.5 18.5 16 20 13 Z" fill="#fff7c8"/>
+          </svg>
+          <svg class="lake-diya lake-diya-2" viewBox="0 0 40 36" fill="none">
+            <ellipse cx="20" cy="27" rx="17" ry="6" fill="url(#diyaWaterGlow)"/>
+            <ellipse cx="20" cy="26" rx="13" ry="3.5" fill="#4f7b46" opacity="0.88"/>
+            <path d="M12 22 Q20 26 28 22 Q25 27 20 27 Q15 27 12 22 Z" fill="#cf8e38"/>
+            <path class="diya-tiny-flame" d="M20 9 C23 14 23 18 20 21 C17 18 17 14 20 9 Z" fill="#ffbf42"/>
+            <path class="diya-tiny-flame" d="M20 13 C21.5 16 21.5 18.5 20 20 C18.5 18.5 18.5 16 20 13 Z" fill="#fff7c8"/>
+          </svg>
+          <span class="lake-splash" style="--x:46%;--y:82%;--d:2.6s;--delay:0s;"></span>
+          <span class="lake-splash" style="--x:53%;--y:84%;--d:3.1s;--delay:1.2s;"></span>
+          <span class="lake-ripple" style="--x:48%;--y:85%;--d:3.4s;--delay:0.4s;"></span>
+          <span class="lake-ripple" style="--x:51%;--y:87%;--d:3.8s;--delay:1.8s;"></span>
+          <span class="fx-firefly" style="--x:22%;--y:64%;--d:4.6s;--delay:0s;"></span>
+          <span class="fx-firefly" style="--x:38%;--y:52%;--d:5.4s;--delay:1.2s;"></span>
+          <span class="fx-firefly" style="--x:50%;--y:46%;--d:4.2s;--delay:0.5s;"></span>
+          <span class="fx-firefly" style="--x:64%;--y:56%;--d:5.1s;--delay:2.1s;"></span>
+          <span class="fx-firefly" style="--x:78%;--y:62%;--d:4.8s;--delay:0.9s;"></span>
+        </div>`
       );
     }
   }
@@ -195,6 +411,14 @@
     </svg>`;
   }
 
+  function escapeIcsText(str) {
+    return String(str || "")
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r?\n/g, "\\n");
+  }
+
   // Helper to download a single event .ics calendar invite
   function downloadEventIcs(ev) {
     const start = new Date(ev.dateISO || cfg.weddingDateISO);
@@ -202,6 +426,7 @@
     const end = new Date(start.getTime() + hours * 60 * 60 * 1000);
     const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
     const summary = `${cfg.groom.firstName} & ${cfg.bride.firstName} — ${ev.title}`;
+    const location = `${ev.venue}${ev.address ? ", " + ev.address : ""}`;
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
@@ -209,9 +434,9 @@
       "BEGIN:VEVENT",
       `DTSTART:${fmt(start)}`,
       `DTEND:${fmt(end)}`,
-      `SUMMARY:${summary}`,
-      `LOCATION:${ev.venue}${ev.address ? ", " + ev.address : ""}`,
-      `DESCRIPTION:${ev.note || "Join us to celebrate!"}`,
+      `SUMMARY:${escapeIcsText(summary)}`,
+      `LOCATION:${escapeIcsText(location)}`,
+      `DESCRIPTION:${escapeIcsText(ev.note || "Join us to celebrate!")}`,
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
@@ -573,7 +798,20 @@
   const heroArtLayer = document.getElementById("heroImageSlot");
   const heroText = document.querySelector(".hero-overlay-text");
   const heroToran = document.querySelector(".hero-toran");
+  const heroScrollCue = document.querySelector(".hero-scroll-cue");
   const scrollTopBtn = document.getElementById("scrollTopBtn");
+  let heroParallaxY = 0;
+  let heroTiltRx = 0;
+  let heroTiltRy = 0;
+
+  function applyHeroArtTransform() {
+    if (!heroArtLayer) return;
+    if (heroParallaxY === 0 && heroTiltRx === 0 && heroTiltRy === 0) {
+      heroArtLayer.style.transform = "";
+      return;
+    }
+    heroArtLayer.style.transform = `translate3d(0, ${heroParallaxY.toFixed(1)}px, 0) perspective(900px) rotateX(${heroTiltRx.toFixed(2)}deg) rotateY(${heroTiltRy.toFixed(2)}deg)`;
+  }
 
   if (scrollTopBtn) {
     scrollTopBtn.addEventListener("click", () => {
@@ -593,9 +831,12 @@
       progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
     }
 
-    // Floating scroll-to-top button
+    // Floating scroll-to-top button & hero scroll cue fade-out
     if (scrollTopBtn) {
       scrollTopBtn.classList.toggle("is-visible", scrollY > 560);
+    }
+    if (heroScrollCue) {
+      heroScrollCue.classList.toggle("is-scrolled-past", scrollY > 40);
     }
 
     if (reducedMotion) return;
@@ -604,12 +845,14 @@
     if (heroSection && scrollY > 0) {
       const heroH = heroSection.offsetHeight || 760;
       if (scrollY <= heroH * 1.15) {
-        if (heroArtLayer) heroArtLayer.style.transform = `translate3d(0, ${(scrollY * 0.14).toFixed(1)}px, 0)`;
+        heroParallaxY = scrollY * 0.14;
+        applyHeroArtTransform();
         if (heroText) heroText.style.transform = `translate3d(0, ${(scrollY * 0.28).toFixed(1)}px, 0)`;
         if (heroToran) heroToran.style.transform = `translate3d(0, ${(scrollY * -0.06).toFixed(1)}px, 0)`;
       }
     } else if (heroSection && scrollY === 0 && heroText && heroArtLayer && heroToran) {
-      heroArtLayer.style.transform = "";
+      heroParallaxY = 0;
+      applyHeroArtTransform();
       heroText.style.transform = "";
       heroToran.style.transform = "";
     }
@@ -653,9 +896,9 @@
         "BEGIN:VEVENT",
         `DTSTART:${fmt(start)}`,
         `DTEND:${fmt(end)}`,
-        `SUMMARY:${title}`,
-        `LOCATION:${cfg.venueShort}, ${cfg.venueFullAddress}`,
-        `DESCRIPTION:Join us to celebrate the wedding of ${cfg.groom.firstName} & ${cfg.bride.firstName}!`,
+        `SUMMARY:${escapeIcsText(title)}`,
+        `LOCATION:${escapeIcsText(`${cfg.venueShort}, ${cfg.venueFullAddress}`)}`,
+        `DESCRIPTION:${escapeIcsText(`Join us to celebrate the wedding of ${cfg.groom.firstName} & ${cfg.bride.firstName}!`)}`,
         "END:VEVENT",
         "END:VCALENDAR",
       ].join("\r\n");
@@ -773,7 +1016,7 @@
       { names: "दोनों परिवारों के बुजुर्ग एवं शुभचिंतक", relation: "हीरापट्टी (मधुबनी) एवं अरैला (दरभंगा)" },
     ],
     storyParagraphs: [
-      "ईश्वर की कृपा एवं बड़े-बुजुर्गों के आशीर्वाद से, आप सपरिवार राम पूजन एवं राखी के शुभ विवाह समारोह में पधारकर नवदंपति को अपना स्नेह एवं आशीर्वाद प्रदान करें।",
+      "हमारे परिवार को अत्यंत हर्ष है कि हम आपको एवं आपके प्रियजनों को राम पूजन एवं राखी के शुभ विवाह समारोह में सादर आमंत्रित कर रहे हैं।",
     ],
     events: [
       {
@@ -1198,7 +1441,9 @@
     function applyTilt() {
       tiltRaf = null;
       if ((window.scrollY || 0) < 220) {
-        heroArtLayer.style.transform = `perspective(900px) rotateX(${targetRx.toFixed(2)}deg) rotateY(${targetRy.toFixed(2)}deg)`;
+        heroTiltRx = targetRx;
+        heroTiltRy = targetRy;
+        applyHeroArtTransform();
       }
     }
 

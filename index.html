@@ -24,9 +24,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=21" />
+  <link rel="stylesheet" href="css/style.css?v=22" />
   <link rel="stylesheet" href="css/animations.css?v=20" />
-  <link rel="stylesheet" href="css/responsive.css?v=17" />
+  <link rel="stylesheet" href="css/responsive.css?v=18" />
 </head>
 <body class="locked">
 
@@ -50,6 +50,7 @@
     <div class="cover-seam-glow" aria-hidden="true"></div>
     <div class="cover-bg-mandala" aria-hidden="true"></div>
     <div class="cover-glow" aria-hidden="true"></div>
+    <div class="cover-mithila-frame" aria-hidden="true"></div>
 
     <div class="cover-content">
       <p class="cover-invocation" data-bind="invocation">|| श्री गणेशाय नमः ||</p>
@@ -62,37 +63,43 @@
         <span class="cover-name" data-bind="bride.firstName">Rakhi</span>
       </div>
 
-      <!-- Royal Parchment Scroll with Ganesha Wax Seal -->
-      <div class="royal-scroll" id="royalScroll">
-        <div class="scroll-knob scroll-knob-left">
-          <span class="knob-cap"></span>
-          <span class="knob-ring"></span>
-        </div>
-        <div class="scroll-body">
-          <div class="scroll-paper">
-            <div class="scroll-edge-glow"></div>
-          </div>
-          <div class="scroll-seal" aria-hidden="true">
-            <div class="seal-outer">
-              <div class="seal-inner">
-                <svg viewBox="0 0 64 64" class="seal-svg" fill="none">
-                  <path d="M32 10c-5 0-9 3.5-9 8.5 0 2.7 1.3 4.8 3.2 6.2-3.4 1.6-6.2 5-6.2 9.3 0 5.5 4.2 9.6 9.8 10.2.8 4.4 4.2 7.8 9.2 7.8 3.6 0 6.4-1.8 6.8-4.5.3-1.8-1-3-2.6-2.5-1.1.3-1.8 1.4-2.8 1.8-2.2.8-4.3-.7-4.6-3.1-.1-.9.2-1.8.8-2.5 4.7-1.1 8.4-5.2 8.4-10.2 0-4.3-2.7-7.7-6.2-9.3 1.9-1.4 3.2-3.5 3.2-6.2 0-5-4-8.5-9-8.5z" fill="#6d2d14" opacity="0.25"/>
-                  <path d="M32 13c-3.8 0-6.5 2.6-6.5 6.2 0 2.4 1.4 4.3 3.4 5.2-3.3 1-5.9 4.1-5.9 8.1 0 4.8 3.7 8.4 8.5 8.6 0 3.7 2.8 6.6 6.8 6.6 2.5 0 4.4-1.3 4.7-3.1" stroke="#682b12" stroke-width="2.1" stroke-linecap="round"/>
-                  <path d="M32 13c3.8 0 6.5 2.6 6.5 6.2 0 2.4-1.4 4.3-3.4 5.2 3.3 1 5.9 4.1 5.9 8.1 0 3.3-1.7 6.1-4.5 7.6" stroke="#682b12" stroke-width="2.1" stroke-linecap="round"/>
-                  <path d="M29 22h6M27 17c1.6-2 8.4-2 10 0" stroke="#682b12" stroke-width="1.6" stroke-linecap="round"/>
-                  <circle cx="29.5" cy="25.5" r="1.2" fill="#682b12"/>
-                  <circle cx="34.5" cy="25.5" r="1.2" fill="#682b12"/>
-                  <path d="M20 31c-2.8-1-4.2-3.4-3-5.8M44 31c2.8-1 4.2-3.4 3-5.8" stroke="#682b12" stroke-width="1.8" stroke-linecap="round"/>
-                  <circle cx="32" cy="8.5" r="1.6" fill="#682b12"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div class="scroll-tassel-line"></div>
-        </div>
-        <div class="scroll-knob scroll-knob-right">
-          <span class="knob-ring"></span>
-          <span class="knob-cap"></span>
+      <!-- Unique Mithila Kohbar & Sacred Mangal Kalash Medallion -->
+      <div class="mithila-kohbar-medallion" id="kohbarMedallion" aria-hidden="true">
+        <div class="kohbar-aura"></div>
+        <svg viewBox="0 0 220 220" class="kohbar-petal-ring" fill="none">
+          <circle cx="110" cy="110" r="102" stroke="#e4b668" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.72"/>
+          <circle cx="110" cy="110" r="92" stroke="#f7d996" stroke-width="0.9" opacity="0.5"/>
+          <g stroke="#e4b668" stroke-width="1.4" fill="rgba(228, 182, 104, 0.14)">
+            <path d="M110 6 Q118 22 110 34 Q102 22 110 6 Z"/>
+            <path d="M110 214 Q118 198 110 186 Q102 198 110 214 Z"/>
+            <path d="M6 110 Q22 102 34 110 Q22 118 6 110 Z"/>
+            <path d="M214 110 Q198 102 186 110 Q198 118 214 110 Z"/>
+            <path d="M36 36 Q52 44 58 58 Q44 52 36 36 Z"/>
+            <path d="M184 184 Q168 176 162 162 Q176 168 184 184 Z"/>
+            <path d="M184 36 Q176 52 162 58 Q168 44 184 36 Z"/>
+            <path d="M36 184 Q44 168 58 162 Q52 176 36 184 Z"/>
+          </g>
+        </svg>
+        <div class="kohbar-center-disc">
+          <svg viewBox="0 0 120 120" class="kalash-svg" fill="none">
+            <!-- Twin Auspicious Matsya (Fish) -->
+            <path d="M24 38 C32 30 42 32 48 38 C42 44 32 46 24 38 Z" fill="#e4b668" fill-opacity="0.35" stroke="#f7d996" stroke-width="1.4"/>
+            <path d="M24 38 L17 33 L17 43 Z" fill="#e4b668" fill-opacity="0.35" stroke="#f7d996" stroke-width="1.2"/>
+            <path d="M96 38 C88 30 78 32 72 38 C78 44 88 46 96 38 Z" fill="#e4b668" fill-opacity="0.35" stroke="#f7d996" stroke-width="1.4"/>
+            <path d="M96 38 L103 33 L103 43 Z" fill="#e4b668" fill-opacity="0.35" stroke="#f7d996" stroke-width="1.2"/>
+            <!-- Mango Leaves (Aam Pallav) -->
+            <path d="M60 54 C46 46 38 36 36 28 C46 30 54 40 60 54 Z" fill="#5e9c68" fill-opacity="0.55" stroke="#e4b668" stroke-width="1.3"/>
+            <path d="M60 54 C74 46 82 36 84 28 C74 30 66 40 60 54 Z" fill="#5e9c68" fill-opacity="0.55" stroke="#e4b668" stroke-width="1.3"/>
+            <path d="M60 52 C54 38 56 26 60 20 C64 26 66 38 60 52 Z" fill="#70b379" fill-opacity="0.6" stroke="#e4b668" stroke-width="1.3"/>
+            <!-- Sacred Coconut -->
+            <ellipse cx="60" cy="49" rx="11" ry="9" fill="#a85e32" stroke="#f7d996" stroke-width="1.5"/>
+            <!-- Brass Mangal Kalash Pot -->
+            <path d="M44 56 Q60 61 76 56 L72 64 Q86 76 80 92 Q74 102 60 102 Q46 102 40 92 Q34 76 48 64 Z" fill="#e4b668" fill-opacity="0.92" stroke="#641d2d" stroke-width="1.8"/>
+            <path d="M42 78 Q60 85 78 78" stroke="#641d2d" stroke-width="1.5" fill="none"/>
+            <!-- Sacred Tilak Dot on Kalash -->
+            <circle cx="60" cy="72" r="2.6" fill="#9e2a2b"/>
+            <path d="M46 102 L74 102 L70 107 L50 107 Z" fill="#c99247" stroke="#641d2d" stroke-width="1.3"/>
+          </svg>
         </div>
       </div>
 
@@ -653,6 +660,24 @@
     <!-- 03. LIVE COUNTDOWN & GOOD TO KNOW -->
     <section id="countdown" class="countdown-section">
       <div class="reveal-up">
+        <svg class="countdown-toran" viewBox="0 0 320 42" fill="none" aria-hidden="true">
+          <path d="M10 6 Q85 28 160 8 Q235 28 310 6" stroke="#c99247" stroke-width="1.4" fill="none"/>
+          <g fill="#4f7b46" stroke="#2d4c2a" stroke-width="0.7" opacity="0.88">
+            <path d="M44 12 C40 20 43 26 47 28 C51 24 51 17 44 12 Z"/>
+            <path d="M84 18 C80 26 83 32 87 34 C91 30 91 23 84 18 Z"/>
+            <path d="M124 14 C120 22 123 28 127 30 C131 26 131 19 124 14 Z"/>
+            <path d="M196 14 C192 22 195 28 199 30 C203 26 203 19 196 14 Z"/>
+            <path d="M236 18 C232 26 235 32 239 34 C243 30 243 23 236 18 Z"/>
+            <path d="M276 12 C272 20 275 26 279 28 C283 24 283 17 276 12 Z"/>
+          </g>
+          <g fill="#f5a623" stroke="#9e4e18" stroke-width="0.7">
+            <circle cx="64" cy="17" r="4"/>
+            <circle cx="104" cy="18" r="4"/>
+            <circle cx="216" cy="18" r="4"/>
+            <circle cx="256" cy="17" r="4"/>
+          </g>
+          <path d="M160 8 C154 16 155 24 160 28 C165 24 166 16 160 8 Z" fill="#d95240" stroke="#641d2d" stroke-width="0.8"/>
+        </svg>
         <p class="script-eyebrow" data-i18n="countdownEyebrow">save the date</p>
         <h2 class="section-title" data-i18n="countdownTitle">Counting the days</h2>
         <p class="section-subtitle" data-i18n="countdownSub">to The Wedding</p>
@@ -800,20 +825,157 @@
         <h2 class="thanks-title" data-i18n="thanksTitle">Thank you</h2>
         <p class="thanks-copy" data-i18n="thanksCopy">We look forward to welcoming you and your family.</p>
 
+        <div class="footer-crest footer-crest-luxury" aria-hidden="true">
+          <svg class="kohbar-halo-outer-svg" viewBox="0 0 220 220" fill="none">
+            <circle cx="110" cy="110" r="100" stroke="#c99247" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.82"/>
+            <circle cx="110" cy="110" r="93" stroke="#c99247" stroke-width="0.7" opacity="0.4"/>
+            <g>
+              <g transform="translate(110, 10)"><circle cx="0" cy="0" r="4.2" fill="#f7b239" stroke="#8b5b22" stroke-width="0.9"/><circle cx="0" cy="0" r="1.7" fill="#9e2a2b"/></g>
+              <g transform="rotate(45 110 110) translate(110, 10)"><circle cx="0" cy="0" r="4.2" fill="#f7b239" stroke="#8b5b22" stroke-width="0.9"/><circle cx="0" cy="0" r="1.7" fill="#9e2a2b"/></g>
+              <g transform="rotate(90 110 110) translate(110, 10)"><circle cx="0" cy="0" r="4.2" fill="#f7b239" stroke="#8b5b22" stroke-width="0.9"/><circle cx="0" cy="0" r="1.7" fill="#9e2a2b"/></g>
+              <g transform="rotate(135 110 110) translate(110, 10)"><circle cx="0" cy="0" r="4.2" fill="#f7b239" stroke="#8b5b22" stroke-width="0.9"/><circle cx="0" cy="0" r="1.7" fill="#9e2a2b"/></g>
+              <g transform="rotate(180 110 110) translate(110, 10)"><circle cx="0" cy="0" r="4.2" fill="#f7b239" stroke="#8b5b22" stroke-width="0.9"/><circle cx="0" cy="0" r="1.7" fill="#9e2a2b"/></g>
+              <g transform="rotate(225 110 110) translate(110, 10)"><circle cx="0" cy="0" r="4.2" fill="#f7b239" stroke="#8b5b22" stroke-width="0.9"/><circle cx="0" cy="0" r="1.7" fill="#9e2a2b"/></g>
+              <g transform="rotate(270 110 110) translate(110, 10)"><circle cx="0" cy="0" r="4.2" fill="#f7b239" stroke="#8b5b22" stroke-width="0.9"/><circle cx="0" cy="0" r="1.7" fill="#9e2a2b"/></g>
+              <g transform="rotate(315 110 110) translate(110, 10)"><circle cx="0" cy="0" r="4.2" fill="#f7b239" stroke="#8b5b22" stroke-width="0.9"/><circle cx="0" cy="0" r="1.7" fill="#9e2a2b"/></g>
+            </g>
+            <g fill="rgba(228, 182, 104, 0.45)" stroke="#a86d28" stroke-width="0.85">
+              <polygon points="110,12 113,16 110,20 107,16" transform="rotate(22.5 110 110)"/>
+              <polygon points="110,12 113,16 110,20 107,16" transform="rotate(67.5 110 110)"/>
+              <polygon points="110,12 113,16 110,20 107,16" transform="rotate(112.5 110 110)"/>
+              <polygon points="110,12 113,16 110,20 107,16" transform="rotate(157.5 110 110)"/>
+              <polygon points="110,12 113,16 110,20 107,16" transform="rotate(202.5 110 110)"/>
+              <polygon points="110,12 113,16 110,20 107,16" transform="rotate(247.5 110 110)"/>
+              <polygon points="110,12 113,16 110,20 107,16" transform="rotate(292.5 110 110)"/>
+              <polygon points="110,12 113,16 110,20 107,16" transform="rotate(337.5 110 110)"/>
+            </g>
+          </svg>
+
+          <svg class="kohbar-halo-svg" viewBox="0 0 220 220" fill="none">
+            <defs>
+              <radialGradient id="divyaChakraGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff8e3" stop-opacity="0.9"/>
+                <stop offset="65%" stop-color="#f5d590" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#c99247" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="110" cy="110" r="102" fill="url(#divyaChakraGlow)"/>
+            <g fill="rgba(201, 146, 71, 0.16)" stroke="#c99247" stroke-width="0.9" opacity="0.86">
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(15 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(30 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(45 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(60 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(75 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(90 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(105 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(120 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(135 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(150 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(165 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(180 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(195 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(210 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(225 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(240 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(255 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(270 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(285 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(300 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(315 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(330 110 110)"/>
+              <path d="M110 2 Q115 7 110 11 Q105 7 110 2 Z" transform="rotate(345 110 110)"/>
+            </g>
+            <circle cx="110" cy="110" r="98" stroke="#c99247" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.88"/>
+            <circle cx="110" cy="110" r="64" stroke="#c99247" stroke-width="1" opacity="0.45"/>
+            <g stroke="#c99247" stroke-width="1.4" stroke-linecap="round" opacity="0.78">
+              <line x1="110" y1="64" x2="110" y2="18"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(22.5 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(45 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(67.5 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(90 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(112.5 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(135 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(157.5 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(180 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(202.5 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(225 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(247.5 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(270 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(292.5 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(315 110 110)"/>
+              <line x1="110" y1="64" x2="110" y2="18" transform="rotate(337.5 110 110)"/>
+            </g>
+            <g fill="#c99247" opacity="0.88">
+              <circle cx="110" cy="24" r="2.3" transform="rotate(11.25 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(33.75 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(56.25 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(78.75 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(101.25 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(123.75 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(146.25 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(168.75 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(191.25 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(213.75 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(236.25 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(258.75 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(281.25 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(303.75 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(326.25 110 110)"/>
+              <circle cx="110" cy="24" r="2.3" transform="rotate(348.75 110 110)"/>
+            </g>
+          </svg>
+
+          <svg class="kohbar-frame-svg" viewBox="0 0 260 210" fill="none">
+            <defs>
+              <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7d996"/>
+                <stop offset="50%" stop-color="#c99247"/>
+                <stop offset="100%" stop-color="#8b5b22"/>
+              </linearGradient>
+              <linearGradient id="sindoorLotus" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e58888"/>
+                <stop offset="100%" stop-color="#9e2a2b"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(130, 18)">
+              <path d="M0 -8 C-7 -12 -12 -18 -14 -22 C-8 -20 -3 -15 0 -8 Z" fill="#5e9c68" stroke="#641d2d" stroke-width="0.9"/>
+              <path d="M0 -8 C7 -12 12 -18 14 -22 C8 -20 3 -15 0 -8 Z" fill="#5e9c68" stroke="#641d2d" stroke-width="0.9"/>
+              <path d="M0 -9 C-3 -16 -2 -22 0 -26 C2 -22 3 -16 0 -9 Z" fill="#70b379" stroke="#641d2d" stroke-width="0.9"/>
+              <ellipse cx="0" cy="-9" rx="5.5" ry="4.5" fill="#a85e32" stroke="#641d2d" stroke-width="0.9"/>
+              <path d="M-8 -5 Q0 -2 8 -5 L6 -1 Q12 5 9 12 Q5 16 0 16 Q-5 16 -9 12 Q-12 5 -6 -1 Z" fill="url(#goldFoil)" stroke="#641d2d" stroke-width="1.1"/>
+              <circle cx="0" cy="4" r="1.5" fill="#9e2a2b"/>
+            </g>
+            <g transform="translate(36, 105)">
+              <path d="M-24 0 C-14 -13 6 -13 20 -2 C24 0 24 0 20 2 C6 13 -14 13 -24 0 Z" fill="url(#goldFoil)" fill-opacity="0.88" stroke="#641d2d" stroke-width="1.3"/>
+              <path d="M-23 0 L-36 -10 L-32 0 L-36 10 Z" fill="url(#goldFoil)" stroke="#641d2d" stroke-width="1.2"/>
+              <path d="M-6 -8 Q-2 0 -6 8 M2 -8 Q6 0 2 8" stroke="#641d2d" stroke-width="1" opacity="0.7"/>
+              <circle cx="12" cy="-2" r="2" fill="#fdf4e8" stroke="#641d2d" stroke-width="0.9"/>
+              <circle cx="12.5" cy="-2" r="0.9" fill="#641d2d"/>
+            </g>
+            <g transform="translate(224, 105) scale(-1, 1)">
+              <path d="M-24 0 C-14 -13 6 -13 20 -2 C24 0 24 0 20 2 C6 13 -14 13 -24 0 Z" fill="url(#goldFoil)" fill-opacity="0.88" stroke="#641d2d" stroke-width="1.3"/>
+              <path d="M-23 0 L-36 -10 L-32 0 L-36 10 Z" fill="url(#goldFoil)" stroke="#641d2d" stroke-width="1.2"/>
+              <path d="M-6 -8 Q-2 0 -6 8 M2 -8 Q6 0 2 8" stroke="#641d2d" stroke-width="1" opacity="0.7"/>
+              <circle cx="12" cy="-2" r="2" fill="#fdf4e8" stroke="#641d2d" stroke-width="0.9"/>
+              <circle cx="12.5" cy="-2" r="0.9" fill="#641d2d"/>
+            </g>
+            <g transform="translate(130, 184)">
+              <path d="M-38 2 Q-20 -12 -6 4 Q0 -16 6 4 Q20 -12 38 2 Q22 14 0 14 Q-22 14 -38 2 Z" fill="url(#sindoorLotus)" fill-opacity="0.85" stroke="#641d2d" stroke-width="1.15"/>
+              <path d="M-16 3 Q0 -14 16 3 Q0 12 -16 3 Z" fill="#f7d996" fill-opacity="0.75" stroke="#641d2d" stroke-width="1"/>
+              <path d="M-46 12 Q0 20 46 12" stroke="#8b5b22" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+            </g>
+          </svg>
+
+          <div class="crest-ring crest-ring-luxury">
+            <span class="crest-monogram">R<em>&amp;</em>R</span>
+          </div>
+        </div>
+
         <div class="footer-names">
           <span data-bind="groom.firstName">Ram Pujan</span>
           <em data-i18n="andWord">and</em>
           <span data-bind="bride.firstName">Rakhi</span>
-        </div>
-
-        <p class="eyebrow share-eyebrow" data-i18n="shareEyebrow">SHARE THIS INVITATION</p>
-        <div class="share-grid">
-          <button type="button" class="share-chip" data-share="copy">🔗 Copy link</button>
-          <button type="button" class="share-chip share-whatsapp" data-share="whatsapp">💬 WhatsApp</button>
-          <button type="button" class="share-chip" data-share="email">✉️ Email</button>
-          <button type="button" class="share-chip" data-share="sms">💌 SMS</button>
-          <button type="button" class="share-chip" data-share="native">↗ Share</button>
-          <button type="button" class="share-chip" data-share="qr">▣ QR Code</button>
         </div>
       </div>
 

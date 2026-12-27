@@ -47,13 +47,30 @@
       return;
     }
 
-    const totalSeconds = Math.floor(diff / 1000);
-    const days = Math.floor(totalSeconds / 86400);
-    const hours = Math.floor((totalSeconds % 86400) / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
+    const nowDate = new Date(now);
+    const datePart = String(cfg.weddingDateISO).split("T")[0];
+    const [ty, tm, td] = datePart.split("-").map(Number);
+    const todayMidnight = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
+    const weddingMidnight = new Date(ty, tm - 1, td).getTime();
+    const calendarDays = Math.max(0, Math.round((weddingMidnight - todayMidnight) / 86400000));
 
-    setTickValue(daysEl, days >= 100 ? String(days) : pad(days, 3));
+    let hours = 0;
+    let minutes = 0;
+    let seconds = 0;
+    if (calendarDays === 0) {
+      const totalSeconds = Math.floor(diff / 1000);
+      hours = Math.floor(totalSeconds / 3600);
+      minutes = Math.floor((totalSeconds % 3600) / 60);
+      seconds = totalSeconds % 60;
+    } else {
+      const nextMidnight = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() + 1).getTime();
+      const secsToMidnight = Math.max(0, Math.floor((nextMidnight - now) / 1000));
+      hours = Math.floor(secsToMidnight / 3600) % 24;
+      minutes = Math.floor((secsToMidnight % 3600) / 60);
+      seconds = secsToMidnight % 60;
+    }
+
+    setTickValue(daysEl, calendarDays >= 100 ? String(calendarDays) : pad(calendarDays, 3));
     setTickValue(hoursEl, pad(hours));
     setTickValue(minutesEl, pad(minutes));
     setTickValue(secondsEl, pad(seconds));

@@ -332,7 +332,7 @@ body {
     margin: 18px auto 0;
   }
 
-  .peacock-divider img {
+  .peacock-divider > img {
     -webkit-mask-image:
       linear-gradient(180deg, transparent 0%, black 14%, black 88%, transparent 100%),
       linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
@@ -406,13 +406,13 @@ body {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
-    align-items: stretch;
+    align-items: start;
   }
 
   .event-card {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: auto;
   }
 
   /* Center odd trailing event card cleanly on 2-column tablet grid */
@@ -424,6 +424,7 @@ body {
   }
 
   .event-art {
+    aspect-ratio: 5 / 4;
     max-height: none;
   }
 
@@ -431,11 +432,11 @@ body {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 24px 22px;
+    padding: 18px 18px 20px;
   }
 
   .event-map-btn {
-    margin-top: auto;
+    margin-top: 16px;
     align-self: center;
   }
 

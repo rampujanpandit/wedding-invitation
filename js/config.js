@@ -54,7 +54,7 @@ window.WEDDING_CONFIG = {
 
   // Invitation Note (revealed behind the carved temple doors)
   storyParagraphs: [
-    "With the blessings of our elders and the grace of the Almighty, we warmly invite you and your family to join us for the wedding of Ram Pujan and Rakhi.",
+    "It gives our family immense joy to invite you and your loved ones to be a part of Ram Pujan and Rakhi’s wedding celebrations.",
   ],
 
   // Wedding Ceremonies / Events
@@ -188,7 +188,7 @@ window.WEDDING_CONFIG = {
     heroImage: "assets/images/hero-palace.webp",
     heroVideo: "", // Optional Phase B: "assets/videos/hero-loop.mp4"
     ganeshImage: "assets/images/ganesh.webp?v=3",
-    peacockImage: "assets/images/peacock-garden.webp",
+    peacockImage: "assets/images/peacock-bridge-empty.webp",
     footerImage: "assets/images/elephants-footer.webp",
     youtubeVideoId: "", // Pure background audio mode (no video box)
     musicSrc: "assets/music/wedding-music.mp3", // "Ekadantaya Vakratundaya flute.mp3"
